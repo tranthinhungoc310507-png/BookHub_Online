@@ -1,0 +1,99 @@
+﻿@model IEnumerable<back_end_.Models.Books>
+
+@{
+    ViewBag.Title = "Quản lý danh sách sách - BookHub Admin";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div style="max-width: 1350px; margin: 30px auto; padding: 25px; border: 1px solid #e0e0e0; border-radius: 8px; background-color: #fff; font-family: sans-serif;">
+
+    <!-- Tiêu đề trang quản trị và nút Thêm mới -->
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #c92127; padding-bottom: 15px; margin-bottom: 20px;">
+        <h2 style="color: #c92127; margin: 0; font-size: 20px; font-weight: bold;">QUẢN TRỊ DANH SÁCH SÁCH</h2>
+        <a href="@Url.Action("Create", "Books")" style="text-decoration: none; background-color: #c92127; color: white; padding: 10px 16px; border-radius: 6px; font-weight: bold; font-size: 14px; transition: background 0.2s;">
+            + Thêm sách mới
+        </a>
+    </div>
+
+    <!-- Form tìm kiếm sách -->
+    @using (Html.BeginForm("Index", "Books", FormMethod.Get))
+    {
+        <div style="display: flex; margin-bottom: 20px; gap: 10px; max-width: 450px;">
+            <input type="text" name="searchString" class="form-control" placeholder="Nhập tên sách cần tìm..." value="@Request["searchString"]" style="flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 6px; outline: none; font-size: 14px;" />
+            <button type="submit" style="background-color: #333; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 14px;">Tìm kiếm</button>
+        </div>
+    }
+
+    <!-- Bảng danh sách sách -->
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; min-width: 1100px;">
+            <thead>
+                <tr style="background-color: #c92127; color: white;">
+                    <th style="padding: 12px 10px; font-size: 13px; border-top-left-radius: 6px;">@Html.DisplayNameFor(model => model.ISBN)</th>
+                    <th style="padding: 12px 10px; font-size: 13px;">@Html.DisplayNameFor(model => model.TenSach)</th>
+                    <th style="padding: 12px 10px; font-size: 13px;">@Html.DisplayNameFor(model => model.GiaBan)</th>
+                    <th style="padding: 12px 10px; text-align: center; font-size: 13px;">@Html.DisplayNameFor(model => model.SoLuongTon)</th>
+                    <th style="padding: 12px 10px; text-align: center; font-size: 13px;">@Html.DisplayNameFor(model => model.SoLuongIn)</th>
+                    <th style="padding: 12px 10px; text-align: center; font-size: 13px;">@Html.DisplayNameFor(model => model.SachNoiBat)</th>
+                    <th style="padding: 12px 10px; text-align: center; font-size: 13px;">@Html.DisplayNameFor(model => model.AnhBia)</th>
+                    <th style="padding: 12px 10px; text-align: center; font-size: 13px;">@Html.DisplayNameFor(model => model.NamXuatBan)</th>
+
+                    <th style="padding: 12px 10px; text-align: center; font-size: 13px;">@Html.DisplayNameFor(model => model.SoTrang)</th>
+                    <th style="padding: 12px 10px; text-align: center; font-size: 13px;">@Html.DisplayNameFor(model => model.TrangThai)</th>
+                    <th style="padding: 12px 10px; font-size: 13px;">@Html.DisplayNameFor(model => model.Publishers.TenNhaXuatBan)</th>
+                   
+                    <th style="padding: 12px 10px; text-align: center; width: 180px; font-size: 13px; border-top-right-radius: 6px;">Thao tác</th>
+                    <th style="padding: 12px 10px; text-align: center;">Giỏ hàng</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 12px 10px; text-align: center;">
+                                @Html.ActionLink(
+                                        "Thêm vào giỏ",
+                                        "AddToCart",
+                                        "Cart",
+                                        new { maSach = item.MaSach, strURL = "/Cart/Cart" },
+                                        new { @class = "btn btn-success btn-sm" }
+                                    )
+                            </td>
+                            <td style="padding: 12px 10px; font-size: 13px; color: #555;">@Html.DisplayFor(modelItem => item.ISBN)</td>
+                            <td style="padding: 12px 10px; font-weight: 600; font-size: 13px; color: #333;">@Html.DisplayFor(modelItem => item.TenSach)</td>
+                            <td style="padding: 12px 10px; color: #c92127; font-weight: bold; font-size: 13px;">@Html.DisplayFor(modelItem => item.GiaBan) đ</td>
+                            <td style="padding: 12px 10px; text-align: center; font-size: 13px;">@Html.DisplayFor(modelItem => item.SoLuongTon)</td>
+                            <td style="padding: 12px 10px; text-align: center; font-size: 13px;">@Html.DisplayFor(modelItem => item.SoLuongIn)</td>
+                            <td style="padding: 12px 10px; text-align: center; font-size: 13px;">@Html.DisplayFor(modelItem => item.SachNoiBat)</td>
+                            <td style="padding: 12px 10px; text-align: center;">
+                                <img src="@item.AnhBia" alt="Bìa" style="width: 35px; height: 48px; object-fit: cover; border-radius: 3px; border: 1px solid #eee;" />
+                            </td>
+                            <td style="padding: 12px 10px; text-align: center; font-size: 13px;">@Html.DisplayFor(modelItem => item.NamXuatBan)</td>
+                            <td style="padding: 12px 10px; text-align: center; font-size: 13px;">@Html.DisplayFor(modelItem => item.SoTrang)</td>
+                            <td style="padding: 12px 10px; text-align: center; font-size: 13px;">@Html.DisplayFor(modelItem => item.TrangThai)</td>
+                            <td style="padding: 12px 10px; font-size: 13px; color: #555;">@Html.DisplayFor(modelItem => item.Publishers.TenNhaXuatBan)</td>
+                            <td style="padding: 12px 10px; text-align: center;">
+                                <div style="display: flex; justify-content: center; gap: 4px; flex-wrap: wrap;">
+                                    <a href="@Url.Action("Edit", "Books", new { id = item.MaSach })" style="text-decoration: none; background-color: #6c757d; color: white; padding: 5px 8px; border-radius: 4px; font-size: 11px;">Sửa</a>
+                                    <a href="@Url.Action("Details", "Books", new { id = item.MaSach })" style="text-decoration: none; background-color: #17a2b8; color: white; padding: 5px 8px; border-radius: 4px; font-size: 11px;">Chi tiết</a>
+                                    <a href="@Url.Action("Delete", "Books", new { id = item.MaSach })" style="text-decoration: none; background-color: #c92127; color: white; padding: 5px 8px; border-radius: 4px; font-size: 11px;">Xóa</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="12" style="padding: 20px; text-align: center; color: #777; font-style: italic;">
+                            Không tìm thấy cuốn sách nào trong hệ thống.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

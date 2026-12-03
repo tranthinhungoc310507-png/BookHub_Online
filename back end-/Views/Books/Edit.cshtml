@@ -1,0 +1,278 @@
+﻿@model back_end_.Models.Books
+
+@{
+    ViewBag.Title = "Chỉnh sửa thông tin sách";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .bh-edit-wrap {
+        max-width: 960px;
+        margin: 28px auto 48px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+        padding: 28px 32px;
+    }
+
+    .bh-edit-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid #c90000;
+        padding-bottom: 14px;
+        margin-bottom: 24px;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .bh-edit-title {
+        color: #c90000;
+        font-size: 20px;
+        font-weight: 700;
+        margin: 0;
+        text-transform: uppercase;
+    }
+
+    .bh-btn-back {
+        background: #f1f3f5;
+        color: #333333;
+        padding: 8px 16px;
+        border-radius: 6px;
+        text-decoration: none !important;
+        font-weight: 600;
+        font-size: 14px;
+        transition: background 0.2s;
+    }
+
+        .bh-btn-back:hover {
+            background: #e2e6ea;
+            color: #000000;
+        }
+
+    .bh-edit-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px 24px;
+    }
+
+    .bh-full-row {
+        grid-column: 1 / -1;
+    }
+
+    .bh-field {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .bh-field-label {
+        font-weight: 600;
+        color: #333333;
+        font-size: 14px;
+        margin-bottom: 6px;
+    }
+
+    .bh-edit-wrap .form-control {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        padding: 9px 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font-size: 14px;
+        color: #111827;
+        box-sizing: border-box;
+        box-shadow: none;
+    }
+
+        .bh-edit-wrap .form-control:focus {
+            border-color: #c90000;
+            box-shadow: 0 0 0 3px rgba(201, 0, 0, 0.12);
+        }
+
+    .bh-check-box {
+        display: flex;
+        gap: 28px;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 10px 14px;
+        background: #f9fafb;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+    }
+
+    .bh-check-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        font-size: 14px;
+        color: #333333;
+        margin: 0;
+        cursor: pointer;
+    }
+
+        .bh-check-item .checkbox {
+            margin: 0;
+            padding: 0;
+            min-height: 0;
+        }
+
+        .bh-check-item input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            margin: 0;
+            accent-color: #c90000;
+            cursor: pointer;
+        }
+
+    .bh-edit-footer {
+        margin-top: 26px;
+        padding-top: 18px;
+        border-top: 1px solid #eeeeee;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .bh-btn-save {
+        background: #c90000;
+        color: #ffffff;
+        border: none;
+        padding: 10px 26px;
+        border-radius: 6px;
+        font-weight: 700;
+        font-size: 14px;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+        .bh-btn-save:hover {
+            background: #a30000;
+        }
+
+    .text-danger {
+        color: #dc2626;
+        font-size: 12px;
+        margin-top: 4px;
+        display: block;
+    }
+
+    @@media (max-width: 768px) {
+        .bh-edit-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="bh-edit-wrap">
+    <div class="bh-edit-header">
+        <h2 class="bh-edit-title">Chỉnh sửa thông tin sách</h2>
+        @Html.ActionLink("← Quay lại danh sách", "Index", null, new { @class = "bh-btn-back" })
+    </div>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            @Html.HiddenFor(model => model.MaSach)
+
+            <div class="bh-edit-grid">
+                <div class="bh-field">
+                    @Html.LabelFor(model => model.ISBN, htmlAttributes: new { @class = "bh-field-label" })
+                    @Html.EditorFor(model => model.ISBN, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.ISBN, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="bh-field">
+                    @Html.LabelFor(model => model.MaNhaXuatBan, "Nhà xuất bản", htmlAttributes: new { @class = "bh-field-label" })
+                    @Html.DropDownList("MaNhaXuatBan", null, htmlAttributes: new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.MaNhaXuatBan, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="bh-field bh-full-row">
+                    @Html.LabelFor(model => model.TenSach, htmlAttributes: new { @class = "bh-field-label" })
+                    @Html.EditorFor(model => model.TenSach, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.TenSach, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="bh-field">
+                    @Html.LabelFor(model => model.GiaBan, htmlAttributes: new { @class = "bh-field-label" })
+                    @Html.EditorFor(model => model.GiaBan, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.GiaBan, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="bh-field">
+                    @Html.LabelFor(model => model.NamXuatBan, htmlAttributes: new { @class = "bh-field-label" })
+                    @Html.EditorFor(model => model.NamXuatBan, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.NamXuatBan, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="bh-field">
+                    @Html.LabelFor(model => model.SoLuongTon, htmlAttributes: new { @class = "bh-field-label" })
+                    @Html.EditorFor(model => model.SoLuongTon, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.SoLuongTon, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="bh-field">
+                    @Html.LabelFor(model => model.SoLuongIn, htmlAttributes: new { @class = "bh-field-label" })
+                    @Html.EditorFor(model => model.SoLuongIn, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.SoLuongIn, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="bh-field">
+                    @Html.LabelFor(model => model.AnhBia, htmlAttributes: new { @class = "bh-field-label" })
+                    @Html.EditorFor(model => model.AnhBia, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.AnhBia, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="bh-field">
+                    @Html.LabelFor(model => model.SoTrang, htmlAttributes: new { @class = "bh-field-label" })
+                    @Html.EditorFor(model => model.SoTrang, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.SoTrang, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="bh-field">
+                    @Html.LabelFor(model => model.NgayTao, htmlAttributes: new { @class = "bh-field-label" })
+                    @Html.EditorFor(model => model.NgayTao, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.NgayTao, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="bh-field">
+                    <span class="bh-field-label">Trạng thái hiển thị</span>
+                    <div class="bh-check-box">
+                        <label class="bh-check-item">
+                            <span class="checkbox">@Html.EditorFor(model => model.SachNoiBat)</span>
+                            <span>Sách nổi bật</span>
+                            @Html.ValidationMessageFor(model => model.SachNoiBat, "", new { @class = "text-danger" })
+                        </label>
+
+                        <label class="bh-check-item">
+                            <span class="checkbox">@Html.EditorFor(model => model.TrangThai)</span>
+                            <span>Trạng thái</span>
+                            @Html.ValidationMessageFor(model => model.TrangThai, "", new { @class = "text-danger" })
+                        </label>
+                    </div>
+                </div>
+
+                <div class="bh-field bh-full-row">
+                    @Html.LabelFor(model => model.MoTa, htmlAttributes: new { @class = "bh-field-label" })
+                    @Html.EditorFor(model => model.MoTa, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.MoTa, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="bh-edit-footer">
+                @Html.ActionLink("Back to List", "Index", null, new { @class = "bh-btn-back" })
+                <input type="submit" value="Save" class="bh-btn-save" />
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

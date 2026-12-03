@@ -1,0 +1,167 @@
+﻿@model back_end_.Models.Publishers
+
+@{
+    ViewBag.Title = "Chỉnh sửa nhà xuất bản - BookHub Admin";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .bh-pub-edit-container {
+        max-width: 700px;
+        margin: 30px auto;
+        padding: 30px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        background-color: #fff;
+        font-family: sans-serif;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .bh-pub-edit-header {
+        border-bottom: 2px solid #c92127;
+        padding-bottom: 12px;
+        margin-bottom: 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .bh-pub-edit-title {
+        color: #c92127;
+        margin: 0;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .bh-pub-back-link {
+        text-decoration: none;
+        color: #007bff;
+        font-size: 14px;
+    }
+
+        .bh-pub-back-link:hover {
+            text-decoration: underline;
+        }
+
+    .bh-pub-form-group {
+        margin-bottom: 18px;
+    }
+
+    .bh-pub-phone-group {
+        margin-bottom: 25px;
+    }
+
+    .bh-pub-label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+        font-size: 14px;
+        color: #333;
+    }
+
+    .bh-pub-input {
+        width: 100%;
+        height: 41px;
+        padding: 10px 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        outline: none;
+        font-size: 14px;
+        color: #333;
+        background-color: #fff;
+        box-sizing: border-box;
+        max-width: 100%;
+    }
+
+        .bh-pub-input:focus {
+            border-color: #c92127;
+        }
+
+    .bh-pub-actions {
+        text-align: right;
+        border-top: 1px solid #eee;
+        padding-top: 20px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+    .bh-pub-btn-cancel {
+        text-decoration: none;
+        background-color: #6c757d;
+        color: #fff;
+        padding: 10px 20px;
+        border-radius: 6px;
+        font-size: 14px;
+        display: inline-block;
+    }
+
+        .bh-pub-btn-cancel:hover {
+            background-color: #5a6268;
+            color: #fff;
+            text-decoration: none;
+        }
+
+    .bh-pub-btn-submit {
+        background-color: #c92127;
+        color: #fff;
+        border: none;
+        padding: 10px 25px;
+        font-weight: bold;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: background-color 0.2s;
+    }
+
+        .bh-pub-btn-submit:hover {
+            background-color: #a81a1f;
+        }
+</style>
+
+<div class="bh-pub-edit-container">
+
+    <!-- Tiêu đề trang quản trị -->
+    <div class="bh-pub-edit-header">
+        <h2 class="bh-pub-edit-title">CHỈNH SỬA NHÀ XUẤT BẢN</h2>
+        <a href="@Url.Action("Index", "Publishers")" class="bh-pub-back-link">&larr; Quay lại danh sách</a>
+    </div>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        @Html.HiddenFor(model => model.MaNhaXuatBan)
+
+        <div class="bh-pub-form-group">
+            <label class="bh-pub-label" for="TenNhaXuatBan">Tên nhà xuất bản (*):</label>
+            @Html.EditorFor(model => model.TenNhaXuatBan, new { htmlAttributes = new { @class = "bh-pub-input", @required = "required", @placeholder = "Nhập tên nhà xuất bản..." } })
+            @Html.ValidationMessageFor(model => model.TenNhaXuatBan, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="bh-pub-form-group">
+            <label class="bh-pub-label" for="DiaChi">Địa chỉ:</label>
+            @Html.EditorFor(model => model.DiaChi, new { htmlAttributes = new { @class = "bh-pub-input", @placeholder = "Nhập địa chỉ nhà xuất bản..." } })
+            @Html.ValidationMessageFor(model => model.DiaChi, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="bh-pub-phone-group">
+            <label class="bh-pub-label" for="DienThoai">Số điện thoại:</label>
+            @Html.EditorFor(model => model.DienThoai, new { htmlAttributes = new { @class = "bh-pub-input", @placeholder = "Nhập số điện thoại liên hệ..." } })
+            @Html.ValidationMessageFor(model => model.DienThoai, "", new { @class = "text-danger" })
+        </div>
+
+        <!-- Nhóm nút hành động -->
+        <div class="bh-pub-actions">
+            <a href="@Url.Action("Index", "Publishers")" class="bh-pub-btn-cancel">Hủy</a>
+            <button type="submit" class="bh-pub-btn-submit">LƯU THAY ĐỔI</button>
+        </div>
+    }
+</div>
+
+
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

@@ -1,0 +1,279 @@
+﻿@model IEnumerable<back_end_.Models.CartItem>
+@using back_end_.Models
+
+@{
+    ViewBag.Title = "Giỏ hàng của bạn - BookHub";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .bh-cart-container {
+        max-width: 1200px;
+        margin: 30px auto;
+        padding: 25px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        background-color: #fff;
+        font-family: sans-serif;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .bh-cart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid #c92127;
+        padding-bottom: 14px;
+        margin-bottom: 22px;
+    }
+
+    .bh-cart-title {
+        color: #c92127;
+        margin: 0;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .bh-cart-table-wrap {
+        overflow-x: auto;
+    }
+
+    .bh-cart-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        min-width: 850px;
+    }
+
+        .bh-cart-table thead tr {
+            background-color: #c92127;
+            color: #fff;
+        }
+
+        .bh-cart-table th {
+            padding: 12px 10px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+            .bh-cart-table th:first-child {
+                border-top-left-radius: 6px;
+            }
+
+            .bh-cart-table th:last-child {
+                border-top-right-radius: 6px;
+                text-align: center;
+            }
+
+        .bh-cart-table tbody tr {
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+            .bh-cart-table tbody tr:hover {
+                background-color: #fafafa;
+            }
+
+        .bh-cart-table td {
+            padding: 12px 10px;
+            font-size: 13px;
+            color: #555;
+            vertical-align: middle;
+        }
+
+    .bh-cart-center {
+        text-align: center !important;
+    }
+
+    .bh-cart-book-name {
+        font-weight: 600;
+        color: #333 !important;
+    }
+
+    .bh-cart-cover {
+        width: 45px;
+        height: 62px;
+        object-fit: cover;
+        border-radius: 4px;
+        border: 1px solid #eee;
+    }
+
+    .bh-cart-price,
+    .bh-cart-total {
+        color: #c92127 !important;
+        font-weight: bold;
+        white-space: nowrap;
+    }
+
+    .bh-update-form {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0;
+    }
+
+    .bh-qty-input {
+        width: 65px;
+        height: 32px;
+        padding: 4px 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 13px;
+        text-align: center;
+        box-sizing: border-box;
+        outline: none;
+    }
+
+        .bh-qty-input:focus {
+            border-color: #c92127;
+        }
+
+    .bh-btn-update {
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        padding: 6px 10px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+        .bh-btn-update:hover {
+            background-color: #0062cc;
+        }
+
+    .bh-btn-remove {
+        text-decoration: none;
+        background-color: #c92127;
+        color: #fff;
+        padding: 6px 12px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-block;
+        white-space: nowrap;
+    }
+
+        .bh-btn-remove:hover {
+            background-color: #a81a1f;
+            color: #fff;
+            text-decoration: none;
+        }
+
+    .bh-cart-empty {
+        padding: 28px !important;
+        text-align: center !important;
+        color: #777 !important;
+        font-style: italic;
+    }
+
+    .bh-cart-footer {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 12px;
+        margin-top: 22px;
+        padding-top: 18px;
+        border-top: 1px solid #eee;
+        flex-wrap: wrap;
+    }
+
+    .bh-btn-continue {
+        text-decoration: none;
+        background-color: #6c757d;
+        color: #fff;
+        padding: 10px 18px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        display: inline-block;
+        white-space: nowrap;
+    }
+
+        .bh-btn-continue:hover {
+            background-color: #5a6268;
+            color: #fff;
+            text-decoration: none;
+        }
+
+    .bh-btn-checkout {
+        text-decoration: none;
+        background-color: #c92127;
+        color: #fff;
+        padding: 10px 22px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: bold;
+        display: inline-block;
+        white-space: nowrap;
+    }
+
+        .bh-btn-checkout:hover {
+            background-color: #a81a1f;
+            color: #fff;
+            text-decoration: none;
+        }
+</style>
+
+<div class="bh-cart-container">
+    <div class="bh-cart-header">
+        <h2 class="bh-cart-title">GIỎ HÀNG MUA SẮM</h2>
+    </div>
+
+    <div class="bh-cart-table-wrap">
+        <table class="bh-cart-table">
+            <thead>
+                <tr>
+                    <th>Mã sách</th>
+                    <th>Tên sách</th>
+                    <th class="bh-cart-center">Ảnh bìa</th>
+                    <th>Giá bán</th>
+                    <th>Số lượng</th>
+                    <th>Thành tiền</th>
+                    <th class="bh-cart-center">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.MaSach</td>
+                            <td class="bh-cart-book-name">@item.TenSach</td>
+                            <td class="bh-cart-center">
+                                <img src="@Url.Content("~/Content/images/books/" + System.IO.Path.GetFileName((item.AnhBia ?? "").Trim()))" alt="@item.TenSach" class="bh-cart-cover" />
+                            </td>
+                            <td class="bh-cart-price">@string.Format("{0:#,##0}", item.GiaBan) VNĐ</td>
+                            <td>
+                                @using (Html.BeginForm("UpdateCart", "Cart", new { maSach = item.MaSach }, FormMethod.Post, new { @class = "bh-update-form" }))
+                                {
+                                    <input type="number" min="1" name="txtSoLuong" value="@item.SoLuong" class="bh-qty-input" />
+                                    <button type="submit" class="bh-btn-update">Cập nhật</button>
+                                }
+                            </td>
+                            <td class="bh-cart-total">@string.Format("{0:#,##0}", item.ThanhTien) VNĐ</td>
+                            <td class="bh-cart-center">
+                                <a href="@Url.Action("RemoveCart", "Cart", new { maSach = item.MaSach })" class="bh-btn-remove">Xóa</a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7" class="bh-cart-empty">
+                            Giỏ hàng của bạn hiện đang trống.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="bh-cart-footer">
+        <a href="@Url.Action("Index", "Home")" class="bh-btn-continue">Tiếp tục mua sắm</a>
+        <a href="@Url.Action("DatHang", "Order")" class="bh-btn-checkout">Tiến hành thanh toán</a>
+    </div>
+</div>

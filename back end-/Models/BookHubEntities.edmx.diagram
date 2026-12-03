@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="3512faf11a044e828166def0db9814ca" Name="Diagram1" ZoomLevel="45">
+        <EntityTypeShape EntityType="BookHubModel.Authors" Width="1.5" PointX="4.125" PointY="5.25" />
+        <EntityTypeShape EntityType="BookHubModel.Books" Width="1.5" PointX="6.375" PointY="3.875" />
+        <EntityTypeShape EntityType="BookHubModel.CartItems" Width="1.5" PointX="8.625" PointY="5" />
+        <EntityTypeShape EntityType="BookHubModel.Categories" Width="1.5" PointX="8.625" PointY="11.375" />
+        <EntityTypeShape EntityType="BookHubModel.Customers" Width="1.5" PointX="6.375" PointY="9.75" />
+        <EntityTypeShape EntityType="BookHubModel.OrderDetails" Width="1.5" PointX="11.625" PointY="5" />
+        <EntityTypeShape EntityType="BookHubModel.Orders" Width="1.5" PointX="9.375" PointY="0.5" />
+        <EntityTypeShape EntityType="BookHubModel.Payments" Width="1.5" PointX="11.625" PointY="8.5" />
+        <EntityTypeShape EntityType="BookHubModel.Publishers" Width="1.5" PointX="4.125" PointY="2.125" />
+        <EntityTypeShape EntityType="BookHubModel.Users" Width="1.5" PointX="4.125" PointY="9.75" />
+        <AssociationConnector Association="BookHubModel.FK_Books_Publishers" />
+        <AssociationConnector Association="BookHubModel.FK_CartItems_Books" />
+        <AssociationConnector Association="BookHubModel.FK_OrderDetails_Books" />
+        <AssociationConnector Association="BookHubModel.FK_CartItems_Customers" />
+        <AssociationConnector Association="BookHubModel.FK_Customers_Users" />
+        <AssociationConnector Association="BookHubModel.FK_Orders_Customers" />
+        <AssociationConnector Association="BookHubModel.FK_OrderDetails_Orders" />
+        <AssociationConnector Association="BookHubModel.FK_Payments_Orders" />
+        <AssociationConnector Association="BookHubModel.BookAuthors" />
+        <AssociationConnector Association="BookHubModel.BookCategories" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

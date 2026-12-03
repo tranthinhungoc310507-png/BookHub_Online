@@ -1,0 +1,191 @@
+﻿@model back_end_.Models.Categories
+
+@{
+    ViewBag.Title = "Thêm danh mục sách - BookHub Admin";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .bh-cat-create-container {
+        max-width: 700px;
+        margin: 30px auto;
+        padding: 30px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        background-color: #fff;
+        font-family: sans-serif;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .bh-cat-create-header {
+        border-bottom: 2px solid #c92127;
+        padding-bottom: 12px;
+        margin-bottom: 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .bh-cat-create-title {
+        color: #c92127;
+        margin: 0;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .bh-cat-back-link {
+        text-decoration: none;
+        color: #007bff;
+        font-size: 14px;
+    }
+
+        .bh-cat-back-link:hover {
+            text-decoration: underline;
+        }
+
+    .bh-cat-form-group {
+        margin-bottom: 18px;
+    }
+
+    .bh-cat-status-group {
+        margin-bottom: 25px;
+    }
+
+    .bh-cat-label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+        font-size: 14px;
+        color: #333;
+    }
+
+    .bh-cat-input {
+        width: 100%;
+        height: 41px;
+        padding: 10px 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        outline: none;
+        font-size: 14px;
+        color: #333;
+        background-color: #fff;
+        box-sizing: border-box;
+        max-width: 100%;
+    }
+
+        .bh-cat-input:focus {
+            border-color: #c92127;
+        }
+
+    .bh-cat-checkbox-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 6px;
+        background-color: #f8f9fa;
+        padding: 12px 14px;
+        border-radius: 6px;
+        border: 1px solid #eaeaea;
+    }
+
+    .bh-cat-checkbox {
+        width: 18px;
+        height: 18px;
+        accent-color: #c92127;
+        cursor: pointer;
+        margin: 0;
+    }
+
+    .bh-cat-checkbox-text {
+        font-size: 14px;
+        font-weight: 600;
+        color: #333;
+        cursor: pointer;
+        margin: 0;
+    }
+
+    .bh-cat-actions {
+        text-align: right;
+        border-top: 1px solid #eee;
+        padding-top: 20px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+    .bh-cat-btn-reset {
+        background-color: #6c757d;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+        .bh-cat-btn-reset:hover {
+            background-color: #5a6268;
+        }
+
+    .bh-cat-btn-submit {
+        background-color: #c92127;
+        color: #fff;
+        border: none;
+        padding: 10px 25px;
+        font-weight: bold;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: background-color 0.2s;
+    }
+
+        .bh-cat-btn-submit:hover {
+            background-color: #a81a1f;
+        }
+</style>
+
+<div class="bh-cat-create-container">
+
+    <!-- Tiêu đề trang quản trị -->
+    <div class="bh-cat-create-header">
+        <h2 class="bh-cat-create-title">THÊM DANH MỤC MỚI</h2>
+        <a href="@Url.Action("Index", "Categories")" class="bh-cat-back-link">&larr; Quay lại danh sách</a>
+    </div>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="bh-cat-form-group">
+            <label class="bh-cat-label" for="TenDanhMuc">Tên danh mục (*):</label>
+            @Html.EditorFor(model => model.TenDanhMuc, new { htmlAttributes = new { @class = "bh-cat-input", @required = "required", @placeholder = "Nhập tên danh mục sách..." } })
+            @Html.ValidationMessageFor(model => model.TenDanhMuc, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="bh-cat-form-group">
+            <label class="bh-cat-label" for="MoTa">Mô tả:</label>
+            @Html.EditorFor(model => model.MoTa, new { htmlAttributes = new { @class = "bh-cat-input", @placeholder = "Nhập mô tả chi tiết cho danh mục..." } })
+            @Html.ValidationMessageFor(model => model.MoTa, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="bh-cat-status-group">
+            <label class="bh-cat-label">Trạng thái:</label>
+            <div class="bh-cat-checkbox-row">
+                @Html.EditorFor(model => model.TrangThai, new { htmlAttributes = new { @class = "bh-cat-checkbox" } })
+                <label class="bh-cat-checkbox-text" for="TrangThai">Hiển thị danh mục</label>
+                @Html.ValidationMessageFor(model => model.TrangThai, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- Nhóm nút hành động -->
+        <div class="bh-cat-actions">
+            <button type="reset" class="bh-cat-btn-reset">Nhập lại</button>
+            <button type="submit" class="bh-cat-btn-submit">LƯU DANH MỤC</button>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

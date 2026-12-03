@@ -1,0 +1,207 @@
+﻿@model IEnumerable<back_end_.Models.Categories>
+
+@{
+    ViewBag.Title = "Quản lý danh mục sách - BookHub Admin";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .bh-cat-index-container {
+        max-width: 1100px;
+        margin: 30px auto;
+        padding: 25px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        background-color: #fff;
+        font-family: sans-serif;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .bh-cat-index-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid #c92127;
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+    }
+
+    .bh-cat-index-title {
+        color: #c92127;
+        margin: 0;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .bh-cat-btn-add {
+        text-decoration: none;
+        background-color: #c92127;
+        color: #fff;
+        padding: 10px 16px;
+        border-radius: 6px;
+        font-weight: bold;
+        font-size: 14px;
+        transition: background-color 0.2s;
+        white-space: nowrap;
+    }
+
+        .bh-cat-btn-add:hover {
+            background-color: #a81a1f;
+            color: #fff;
+            text-decoration: none;
+        }
+
+    .bh-cat-table-wrap {
+        overflow-x: auto;
+    }
+
+    .bh-cat-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+    }
+
+        .bh-cat-table thead tr {
+            background-color: #c92127;
+            color: #fff;
+        }
+
+        .bh-cat-table th {
+            padding: 12px 15px;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+            .bh-cat-table th:first-child {
+                border-top-left-radius: 6px;
+            }
+
+            .bh-cat-table th:last-child {
+                border-top-right-radius: 6px;
+                width: 210px;
+            }
+
+    .bh-cat-col-status {
+        width: 130px;
+    }
+
+    .bh-cat-table tbody tr {
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+        .bh-cat-table tbody tr:hover {
+            background-color: #fafafa;
+        }
+
+    .bh-cat-table td {
+        padding: 12px 15px;
+        font-size: 14px;
+        color: #555;
+        vertical-align: middle;
+    }
+
+    .bh-cat-text-center {
+        text-align: center !important;
+    }
+
+    .bh-cat-name {
+        font-weight: 600;
+        color: #333 !important;
+    }
+
+    .bh-cat-action-group {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        flex-wrap: nowrap;
+    }
+
+    .bh-cat-action-btn {
+        text-decoration: none;
+        color: #fff;
+        padding: 6px 10px;
+        border-radius: 4px;
+        font-size: 12px;
+        display: inline-block;
+        white-space: nowrap;
+    }
+
+        .bh-cat-action-btn:hover {
+            color: #fff;
+            opacity: 0.9;
+            text-decoration: none;
+        }
+
+    .bh-cat-btn-edit {
+        background-color: #6c757d;
+    }
+
+    .bh-cat-btn-detail {
+        background-color: #007bff;
+    }
+
+    .bh-cat-btn-delete {
+        background-color: #c92127;
+    }
+
+    .bh-cat-empty {
+        padding: 20px !important;
+        text-align: center !important;
+        color: #777 !important;
+        font-style: italic;
+    }
+</style>
+
+<div class="bh-cat-index-container">
+
+    <!-- Tiêu đề trang quản trị và nút Thêm mới -->
+    <div class="bh-cat-index-header">
+        <h2 class="bh-cat-index-title">QUẢN TRỊ DANH MỤC SÁCH</h2>
+        <a href="@Url.Action("Create", "Categories")" class="bh-cat-btn-add">
+            + Thêm danh mục mới
+        </a>
+    </div>
+
+    <!-- Bảng danh sách danh mục -->
+    <div class="bh-cat-table-wrap">
+        <table class="bh-cat-table">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.TenDanhMuc)</th>
+                    <th>@Html.DisplayNameFor(model => model.MoTa)</th>
+                    <th class="bh-cat-text-center bh-cat-col-status">@Html.DisplayNameFor(model => model.TrangThai)</th>
+                    <th class="bh-cat-text-center">Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="bh-cat-name">@Html.DisplayFor(modelItem => item.TenDanhMuc)</td>
+                            <td>@Html.DisplayFor(modelItem => item.MoTa)</td>
+                            <td class="bh-cat-text-center">@Html.DisplayFor(modelItem => item.TrangThai)</td>
+                            <td class="bh-cat-text-center">
+                                <div class="bh-cat-action-group">
+                                    <a href="@Url.Action("Edit", "Categories", new { id = item.MaDanhMuc })" class="bh-cat-action-btn bh-cat-btn-edit">Sửa</a>
+                                    <a href="@Url.Action("Details", "Categories", new { id = item.MaDanhMuc })" class="bh-cat-action-btn bh-cat-btn-detail">Chi tiết</a>
+                                    <a href="@Url.Action("Delete", "Categories", new { id = item.MaDanhMuc })" class="bh-cat-action-btn bh-cat-btn-delete">Xóa</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="4" class="bh-cat-empty">
+                            Chưa có dữ liệu danh mục nào trong hệ thống.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,125 @@
+﻿@model back_end_.Models.Books
+
+@{
+    ViewBag.Title = "Thêm sách mới - BookHub Admin";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div style="max-width: 950px; margin: 30px auto; padding: 30px; border: 1px solid #e0e0e0; border-radius: 8px; background-color: #fff; font-family: sans-serif; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+
+    <!-- Tiêu đề trang quản trị -->
+    <div style="border-bottom: 2px solid #c92127; padding-bottom: 12px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center;">
+        <h2 style="color: #c92127; margin: 0; font-size: 20px; font-weight: bold;">THÊM SÁCH MỚI</h2>
+        <a href="@Url.Action("Index", "Books")" style="text-decoration: none; color: #007bff; font-size: 14px;">&larr; Quay lại danh sách</a>
+    </div>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <!-- Hàng 1: ISBN & Tên sách -->
+        <div style="display: flex; gap: 20px; margin-bottom: 15px;">
+            <div style="flex: 1;">
+                <label style="display: block; font-weight: 600; margin-bottom: 5px; font-size: 14px; color: #333;">ISBN:</label>
+                @Html.EditorFor(model => model.ISBN, new { htmlAttributes = new { @placeholder = "Mã ISBN...", style = "width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; outline: none; font-size: 14px; box-sizing: border-box;" } })
+                @Html.ValidationMessageFor(model => model.ISBN, "", new { @class = "text-danger" })
+            </div>
+            <div style="flex: 2;">
+                <label style="display: block; font-weight: 600; margin-bottom: 5px; font-size: 14px; color: #333;">Tên sách (*):</label>
+                @Html.EditorFor(model => model.TenSach, new { htmlAttributes = new { @required = "required", @placeholder = "Nhập tên sách...", style = "width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; outline: none; font-size: 14px; box-sizing: border-box;" } })
+                @Html.ValidationMessageFor(model => model.TenSach, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- Hàng 2: Nhà xuất bản & Thể loại -->
+        <div style="display: flex; gap: 20px; margin-bottom: 15px;">
+            <div style="flex: 1;">
+                <label style="display: block; font-weight: 600; margin-bottom: 5px; font-size: 14px; color: #333;">Nhà xuất bản:</label>
+                @Html.DropDownList("MaNhaXuatBan", null, htmlAttributes: new { style = "width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; outline: none; font-size: 14px; background-color: #fff; box-sizing: border-box; height: 41px;" })
+                @Html.ValidationMessage("MaNhaXuatBan", "", new { @class = "text-danger" })
+            </div>
+            <div style="flex: 1;">
+                <label style="display: block; font-weight: 600; margin-bottom: 5px; font-size: 14px; color: #333;">Thể loại:</label>
+                @Html.DropDownList("MaDanhMuc", null, htmlAttributes: new { style = "width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; outline: none; font-size: 14px; background-color: #fff; box-sizing: border-box; height: 41px;" })
+                @Html.ValidationMessage("MaDanhMuc", "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- Mô tả sách -->
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; font-weight: 600; margin-bottom: 5px; font-size: 14px; color: #333;">Mô tả:</label>
+            @Html.EditorFor(model => model.MoTa, new { htmlAttributes = new { @placeholder = "Nhập tóm tắt nội dung sách...", style = "width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; outline: none; font-size: 14px; box-sizing: border-box;" } })
+            @Html.ValidationMessageFor(model => model.MoTa, "", new { @class = "text-danger" })
+        </div>
+
+        <!-- Hàng 3: Giá bán, Số lượng tồn, Số lượng in -->
+        <div style="display: flex; gap: 20px; margin-bottom: 15px;">
+            <div style="flex: 1;">
+                <label style="display: block; font-weight: 600; margin-bottom: 5px; font-size: 14px; color: #333;">Giá bán (VNĐ):</label>
+                @Html.EditorFor(model => model.GiaBan, new { htmlAttributes = new { @placeholder = "VD: 88000", style = "width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; outline: none; font-size: 14px; box-sizing: border-box;" } })
+                @Html.ValidationMessageFor(model => model.GiaBan, "", new { @class = "text-danger" })
+            </div>
+            <div style="flex: 1;">
+                <label style="display: block; font-weight: 600; margin-bottom: 5px; font-size: 14px; color: #333;">Số lượng tồn:</label>
+                @Html.EditorFor(model => model.SoLuongTon, new { htmlAttributes = new { @placeholder = "VD: 50", style = "width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; outline: none; font-size: 14px; box-sizing: border-box;" } })
+                @Html.ValidationMessageFor(model => model.SoLuongTon, "", new { @class = "text-danger" })
+            </div>
+            <div style="flex: 1;">
+                <label style="display: block; font-weight: 600; margin-bottom: 5px; font-size: 14px; color: #333;">Số lượng in:</label>
+                @Html.EditorFor(model => model.SoLuongIn, new { htmlAttributes = new { @placeholder = "VD: 1000", style = "width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; outline: none; font-size: 14px; box-sizing: border-box;" } })
+                @Html.ValidationMessageFor(model => model.SoLuongIn, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- Hàng 4: Năm xuất bản, Số trang, Ảnh bìa -->
+        <div style="display: flex; gap: 20px; margin-bottom: 15px;">
+            <div style="flex: 1;">
+                <label style="display: block; font-weight: 600; margin-bottom: 5px; font-size: 14px; color: #333;">Năm xuất bản:</label>
+                @Html.EditorFor(model => model.NamXuatBan, new { htmlAttributes = new { @placeholder = "VD: 2026", style = "width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; outline: none; font-size: 14px; box-sizing: border-box;" } })
+                @Html.ValidationMessageFor(model => model.NamXuatBan, "", new { @class = "text-danger" })
+            </div>
+            <div style="flex: 1;">
+                <label style="display: block; font-weight: 600; margin-bottom: 5px; font-size: 14px; color: #333;">Số trang:</label>
+                @Html.EditorFor(model => model.SoTrang, new { htmlAttributes = new { @placeholder = "VD: 350", style = "width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; outline: none; font-size: 14px; box-sizing: border-box;" } })
+                @Html.ValidationMessageFor(model => model.SoTrang, "", new { @class = "text-danger" })
+            </div>
+            <div style="flex: 1;">
+                <label style="display: block; font-weight: 600; margin-bottom: 5px; font-size: 14px; color: #333;">Ảnh bìa (Đường dẫn):</label>
+                @Html.EditorFor(model => model.AnhBia, new { htmlAttributes = new { @placeholder = "VD: ~/Images/sach.png", style = "width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; outline: none; font-size: 14px; box-sizing: border-box;" } })
+                @Html.ValidationMessageFor(model => model.AnhBia, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- Hàng 5: Ngày tạo -->
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; font-weight: 600; margin-bottom: 5px; font-size: 14px; color: #333;">Ngày tạo:</label>
+            @Html.EditorFor(model => model.NgayTao, new { htmlAttributes = new { @type = "date", style = "width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; outline: none; font-size: 14px; box-sizing: border-box; height: 41px;" } })
+            @Html.ValidationMessageFor(model => model.NgayTao, "", new { @class = "text-danger" })
+        </div>
+
+        <!-- Hàng 6: Checkbox -->
+        <div style="display: flex; gap: 30px; margin-bottom: 25px; background-color: #f8f9fa; padding: 15px; border-radius: 6px; border: 1px solid #eaeaea;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+                @Html.EditorFor(model => model.SachNoiBat, new { htmlAttributes = new { style = "width: 18px; height: 18px; accent-color: #c92127; cursor: pointer;" } })
+                <label style="font-weight: 600; font-size: 14px; color: #333; cursor: pointer;">Sách nổi bật</label>
+                @Html.ValidationMessageFor(model => model.SachNoiBat, "", new { @class = "text-danger" })
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+                @Html.EditorFor(model => model.TrangThai, new { htmlAttributes = new { style = "width: 18px; height: 18px; accent-color: #c92127; cursor: pointer;" } })
+                <label style="font-weight: 600; font-size: 14px; color: #333; cursor: pointer;">Trạng thái hiển thị</label>
+                @Html.ValidationMessageFor(model => model.TrangThai, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- Nút hành động -->
+        <div style="text-align: right; border-top: 1px solid #eee; padding-top: 20px; display: flex; justify-content: flex-end; gap: 10px;">
+            <button type="reset" style="background-color: #6c757d; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 14px;">Nhập lại</button>
+            <button type="submit" style="background-color: #c92127; color: white; border: none; padding: 10px 25px; font-weight: bold; border-radius: 6px; cursor: pointer; font-size: 14px;">LƯU SÁCH MỚI</button>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

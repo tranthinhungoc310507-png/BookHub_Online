@@ -1,0 +1,286 @@
+﻿@model IEnumerable<back_end_.Models.Books>
+
+@{
+    ViewBag.Title = "Quản lý danh sách sách - BookHub Admin";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .bh-admin-container {
+        max-width: 1400px;
+        margin: 30px auto;
+        padding: 25px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        background-color: #fff;
+        font-family: sans-serif;
+    }
+
+    .bh-admin-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid #c92127;
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+    }
+
+    .bh-admin-title {
+        color: #c92127;
+        margin: 0;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .bh-btn-add {
+        text-decoration: none;
+        background-color: #c92127;
+        color: #fff;
+        padding: 10px 16px;
+        border-radius: 6px;
+        font-weight: bold;
+        font-size: 14px;
+        transition: background 0.2s;
+        white-space: nowrap;
+    }
+
+        .bh-btn-add:hover {
+            background-color: #a81a1f;
+            color: #fff;
+            text-decoration: none;
+        }
+
+    .bh-search-form {
+        display: flex;
+        align-items: stretch;
+        margin-bottom: 20px;
+        gap: 10px;
+        max-width: 500px;
+    }
+
+    .bh-search-input {
+        flex: 1;
+        height: 40px;
+        padding: 0 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        outline: none;
+        font-size: 14px;
+        box-sizing: border-box;
+        margin: 0;
+    }
+
+        .bh-search-input:focus {
+            border-color: #c92127;
+        }
+
+    .bh-search-btn {
+        height: 40px;
+        background-color: #333;
+        color: #fff;
+        border: none;
+        padding: 0 20px;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+        font-size: 14px;
+        box-sizing: border-box;
+        white-space: nowrap;
+    }
+
+        .bh-search-btn:hover {
+            background-color: #1f1f1f;
+        }
+
+    .bh-table-wrap {
+        overflow-x: auto;
+    }
+
+    .bh-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        min-width: 1150px;
+    }
+
+        .bh-table thead tr {
+            background-color: #c92127;
+            color: #fff;
+        }
+
+        .bh-table th {
+            padding: 12px 10px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+            .bh-table th:first-child {
+                border-top-left-radius: 6px;
+            }
+
+            .bh-table th:last-child {
+                border-top-right-radius: 6px;
+                width: 185px;
+            }
+
+        .bh-table tbody tr {
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+            .bh-table tbody tr:hover {
+                background-color: #fafafa;
+            }
+
+        .bh-table td {
+            padding: 12px 10px;
+            font-size: 13px;
+            color: #555;
+            vertical-align: middle;
+        }
+
+    .bh-text-center {
+        text-align: center !important;
+    }
+
+    .bh-book-title {
+        font-weight: 600;
+        color: #333 !important;
+    }
+
+    .bh-book-price {
+        color: #c92127 !important;
+        font-weight: bold;
+        white-space: nowrap;
+    }
+
+    .bh-book-cover {
+        width: 35px;
+        height: 48px;
+        object-fit: cover;
+        border-radius: 3px;
+        border: 1px solid #eee;
+    }
+
+    .bh-action-group {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        flex-wrap: nowrap;
+    }
+
+    .bh-action-btn {
+        text-decoration: none;
+        color: #fff;
+        padding: 5px 9px;
+        border-radius: 4px;
+        font-size: 12px;
+        display: inline-block;
+        white-space: nowrap;
+    }
+
+        .bh-action-btn:hover {
+            color: #fff;
+            opacity: 0.9;
+            text-decoration: none;
+        }
+
+    .bh-btn-edit {
+        background-color: #6c757d;
+    }
+
+    .bh-btn-detail {
+        background-color: #007bff;
+    }
+
+    .bh-btn-delete {
+        background-color: #c92127;
+    }
+
+    .bh-empty-row {
+        padding: 20px !important;
+        text-align: center !important;
+        color: #777 !important;
+        font-style: italic;
+    }
+</style>
+
+<div class="bh-admin-container">
+
+
+    <h2 class="bh-admin-title">QUẢN TRỊ DANH SÁCH</h2>
+    <div style="float: right; display: flex; gap: 10px; align-items: center;">
+        <a href="@Url.Action("Index", "Publishers")" class="btn btn-danger" style="margin-right:8px;">
+            Nhà xuất bản
+        </a>
+        <a href="@Url.Action("Create", "Categories")" class="btn btn-danger">+ Thêm danh mục mới</a>
+        <a href="@Url.Action("Create", "Books")" class="bh-btn-add">
+            + Thêm sách mới
+        </a>
+    </div>
+
+    @using (Html.BeginForm("Index", "Books", FormMethod.Get, new { @class = "bh-search-form" }))
+    {
+        <input type="text" name="searchString" class="bh-search-input" placeholder="Nhập tên sách cần tìm..." value="@Request["searchString"]" />
+        <button type="submit" class="bh-search-btn">Tìm kiếm</button>
+    }
+
+    <div class="bh-table-wrap">
+        <table class="bh-table">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.ISBN)</th>
+                    <th>@Html.DisplayNameFor(model => model.TenSach)</th>
+                    <th>@Html.DisplayNameFor(model => model.GiaBan)</th>
+                    <th class="bh-text-center">@Html.DisplayNameFor(model => model.SoLuongTon)</th>
+                    <th class="bh-text-center">@Html.DisplayNameFor(model => model.SoLuongIn)</th>
+                    <th class="bh-text-center">@Html.DisplayNameFor(model => model.SachNoiBat)</th>
+                    <th class="bh-text-center">@Html.DisplayNameFor(model => model.AnhBia)</th>
+                    <th class="bh-text-center">@Html.DisplayNameFor(model => model.NamXuatBan)</th>
+                    <th class="bh-text-center">@Html.DisplayNameFor(model => model.SoTrang)</th>
+                    <th class="bh-text-center">@Html.DisplayNameFor(model => model.TrangThai)</th>
+                    <th>@Html.DisplayNameFor(model => model.Publishers.TenNhaXuatBan)</th>
+                    <th class="bh-text-center">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.ISBN)</td>
+                            <td class="bh-book-title">@Html.DisplayFor(modelItem => item.TenSach)</td>
+                            <td class="bh-book-price">@Html.DisplayFor(modelItem => item.GiaBan) đ</td>
+                            <td class="bh-text-center">@Html.DisplayFor(modelItem => item.SoLuongTon)</td>
+                            <td class="bh-text-center">@Html.DisplayFor(modelItem => item.SoLuongIn)</td>
+                            <td class="bh-text-center">@Html.DisplayFor(modelItem => item.SachNoiBat)</td>
+                            <td class="bh-text-center">
+                                <img src="@item.AnhBia" alt="Bìa" class="bh-book-cover" />
+                            </td>
+                            <td class="bh-text-center">@Html.DisplayFor(modelItem => item.NamXuatBan)</td>
+                            <td class="bh-text-center">@Html.DisplayFor(modelItem => item.SoTrang)</td>
+                            <td class="bh-text-center">@Html.DisplayFor(modelItem => item.TrangThai)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Publishers.TenNhaXuatBan)</td>
+                            <td class="bh-text-center">
+                                <div class="bh-action-group">
+                                    <a href="@Url.Action("Edit", "Books", new { id = item.MaSach })" class="bh-action-btn bh-btn-edit">Sửa</a>
+                                    <a href="@Url.Action("Details", "Books", new { id = item.MaSach })" class="bh-action-btn bh-btn-detail">Chi tiết</a>
+                                    <a href="@Url.Action("Delete", "Books", new { id = item.MaSach })" class="bh-action-btn bh-btn-delete">Xóa</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="12" class="bh-empty-row">
+                            Không tìm thấy cuốn sách nào trong hệ thống.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

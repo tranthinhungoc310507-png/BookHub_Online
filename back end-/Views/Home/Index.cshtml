@@ -1,0 +1,306 @@
+﻿@model back_end_.Models.HomeViewModel
+
+@{
+    ViewBag.Title = "BookHub - Nhà Sách Trực Tuyến";
+}
+
+<style>
+    body {
+        background-color: #f4f4f4;
+    }
+
+    .bh-box {
+        background: #ffffff;
+        border: 1px solid #e8e8e8;
+        border-radius: 8px;
+        padding: 20px 24px;
+        margin-top: 20px;
+    }
+
+    .bh-box-header {
+        font-size: 16px;
+        font-weight: 700;
+        color: #333;
+        padding-bottom: 12px;
+        border-bottom: 1.5px solid #c92127;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .bh-box-header.red-title {
+            color: #c92127;
+            text-transform: uppercase;
+        }
+
+    /* 1. Lưới Danh mục sản phẩm */
+    .bh-cat-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 16px;
+        text-align: center;
+    }
+
+    .bh-cat-card {
+        text-decoration: none;
+        color: #333;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: 0.2s;
+    }
+
+        .bh-cat-card:hover {
+            color: #c92127;
+            text-decoration: none;
+            transform: translateY(-2px);
+        }
+
+    .bh-cat-thumb {
+        width: 85px;
+        height: 110px;
+        object-fit: cover;
+        border-radius: 4px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+        margin-bottom: 10px;
+        background: linear-gradient(135deg, #fff5f5 0%, #ffe4e6 100%);
+        border: 1px solid #f5c2c7;
+        color: #c92127;
+        font-size: 11px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px;
+        text-align: center;
+    }
+
+    .bh-cat-name {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        line-height: 1.35;
+    }
+
+    /* 2. Lưới Sách nổi bật 5 cột */
+    .bh-featured-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 16px;
+    }
+
+    .bh-product-card {
+        border: 1px solid #e5e5e5;
+        border-radius: 6px;
+        padding: 14px;
+        background: #fff;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: 0.2s;
+    }
+
+        .bh-product-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-color: #d0d0d0;
+        }
+
+    .bh-product-img {
+        width: 100%;
+        height: 195px;
+        object-fit: contain;
+        margin-bottom: 12px;
+        background: #fafafa;
+        border-radius: 4px;
+    }
+
+    .bh-product-cover-fallback {
+        width: 100%;
+        height: 195px;
+        margin-bottom: 12px;
+        border-radius: 6px;
+        background: linear-gradient(160deg, #fff8f8 0%, #f3e5e5 100%);
+        border: 1px solid #e6cccc;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 14px;
+        text-align: center;
+        color: #8b1e24;
+    }
+
+    .bh-product-title {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #333;
+        line-height: 1.4;
+        height: 38px;
+        overflow: hidden;
+        display: block;
+        text-decoration: none;
+        margin-bottom: 8px;
+    }
+
+        .bh-product-title:hover {
+            color: #c92127;
+            text-decoration: none;
+        }
+
+    .bh-price-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .bh-price-now {
+        color: #c92127;
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    .bh-discount-tag {
+        background-color: #c92127;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 1px 5px;
+        border-radius: 3px;
+    }
+
+    .bh-price-old {
+        color: #999;
+        font-size: 12px;
+        text-decoration: line-through;
+        margin-top: 2px;
+    }
+
+    .bh-sold-text {
+        color: #888;
+        font-size: 11.5px;
+        margin-top: 4px;
+        margin-bottom: 12px;
+    }
+
+    .bh-btn-add {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 7px 0;
+        border: 1px solid #bcaaa4;
+        border-radius: 4px;
+        background: #fff;
+        color: #6d4c41;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.2s;
+    }
+
+        .bh-btn-add:hover {
+            background-color: #c92127;
+            border-color: #c92127;
+            color: #fff;
+            text-decoration: none;
+        }
+</style>
+
+<div class="container">
+    <!-- PHẦN 1: DANH MỤC SẢN PHẨM -->
+    <div class="bh-box">
+        <div class="bh-box-header">
+            <span style="color: #888;">⊞</span>
+            <span>Danh mục sản phẩm</span>
+        </div>
+
+        <div class="bh-cat-row">
+            @if (Model != null && Model.DanhMuc != null)
+            {
+                foreach (var dm in Model.DanhMuc)
+                {
+                    <a href="@Url.Action("DanhSachSach", "Books", new { maDanhMuc = dm.MaDanhMuc })" class="bh-cat-item" style="text-decoration:none; color:inherit;">
+                        @{
+                            var tenDm = (dm.TenDanhMuc ?? "").ToLower();
+                            var anhDanhMuc = "dac-nhan-tam.jpg";
+
+                            if (tenDm.Contains("văn học")) { anhDanhMuc = "co-gai-den-tu-hom-qua.jpg"; }
+                            else if (tenDm.Contains("kinh tế")) { anhDanhMuc = "cha-giau-cha-ngheo.jpg"; }
+                            else if (tenDm.Contains("tâm lý")) { anhDanhMuc = "dac-nhan-tam.jpg"; }
+                            else if (tenDm.Contains("nuôi dạy")) { anhDanhMuc = "cach-noi-de-tre-chiu-nghe-cach-nghe-de-tre-chiu-noi.jpg"; }
+                            else if (tenDm.Contains("thiếu nhi")) { anhDanhMuc = "de-men-phieu-luu-ky.jpg"; }
+                            else if (tenDm.Contains("manga") || tenDm.Contains("comic")) { anhDanhMuc = "doraemon-tap-1.jpg"; }
+                            else if (tenDm.Contains("trinh thám")) { anhDanhMuc = "an-mang-tren-song-nile.jpg"; }
+                            else if (tenDm.Contains("tiểu sử") || tenDm.Contains("hồi ký")) { anhDanhMuc = "di-tim-le-song.jpg"; }
+                            else if (tenDm.Contains("lịch sử") || tenDm.Contains("khoa học")) { anhDanhMuc = "dai-viet-su-ky-toan-thu.jpg"; }
+                            else if (tenDm.Contains("ngoại ngữ")) { anhDanhMuc = "cambridge-ielts-18.jpg"; }
+                        }
+
+                        <img src="@Url.Content("~/Content/images/books/" + anhDanhMuc)" alt="@dm.TenDanhMuc" style="width:100%; height:110px; object-fit:contain; margin-bottom:8px;" />
+                        <div class="bh-cat-name">@dm.TenDanhMuc</div>
+                    </a>
+                }
+            }
+        </div>
+    </div>
+
+    <!-- PHẦN 2: SÁCH NỔI BẬT -->
+    <div class="bh-box" id="xu-huong">
+        <div class="bh-box-header red-title">
+            <span>SÁCH NỔI BẬT</span>
+        </div>
+
+        <div class="bh-featured-grid">
+            @if (Model != null && Model.SachNoiBat != null && Model.SachNoiBat.Any())
+            {
+                foreach (var item in Model.SachNoiBat)
+                {
+                    var giaGoc = item.GiaBan * 1.25m;
+
+                    <div class="bh-product-card">
+                        <div>
+                            <a href="@Url.Action("ChiTietSach", "Books", new { id = item.MaSach })" style="text-decoration:none;">
+                                @{
+                                    var tenFileAnh = !string.IsNullOrWhiteSpace(item.AnhBia) ? System.IO.Path.GetFileName(item.AnhBia.Trim()) : "";
+                                }
+
+                                @if (!string.IsNullOrEmpty(tenFileAnh))
+                                {
+                                    <img src="@Url.Content("~/Content/images/books/" + tenFileAnh)" alt="@item.TenSach" class="bh-product-img" />
+                                }
+                                else
+                                {
+                                    <div class="bh-product-cover-fallback">
+                                        <div style="font-size:24px; margin-bottom:6px;">📘</div>
+                                        <div style="font-size:12px; font-weight:700; line-height:1.35;">@item.TenSach</div>
+                                    </div>
+                                }
+                            </a>
+
+                            <a href="@Url.Action("ChiTietSach", "Books", new { id = item.MaSach })" class="bh-product-title" title="@item.TenSach">
+                                @item.TenSach
+                            </a>
+                        </div>
+
+                        <div>
+                            <div class="bh-price-row">
+                                <span class="bh-price-now">@string.Format("{0:#,##0}", item.GiaBan) đ</span>
+                                <span class="bh-discount-tag">-20%</span>
+                            </div>
+                            <div class="bh-price-old">@string.Format("{0:#,##0}", giaGoc) đ</div>
+                            <div class="bh-sold-text">Đã bán @(item.SoLuongTon > 0 ? item.SoLuongTon : 15)</div>
+
+                            <a href="@Url.Action("AddToCart", "Cart", new { maSach = item.MaSach, strURL = "/Cart/Cart" })" class="bh-btn-add">
+                                Thêm giỏ hàng
+                            </a>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <p>Chưa có sách nào để hiển thị.</p>
+            }
+        </div>
+    </div>
+</div>

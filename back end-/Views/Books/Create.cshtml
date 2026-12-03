@@ -1,0 +1,295 @@
+﻿@model back_end_.Models.Books
+
+@{
+    ViewBag.Title = "Thêm sách mới - BookHub Admin";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .bh-create-container {
+        max-width: 950px;
+        margin: 30px auto;
+        padding: 30px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        background-color: #fff;
+        font-family: sans-serif;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .bh-create-header {
+        border-bottom: 2px solid #c92127;
+        padding-bottom: 12px;
+        margin-bottom: 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .bh-create-title {
+        color: #c92127;
+        margin: 0;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .bh-back-link {
+        text-decoration: none;
+        color: #007bff;
+        font-size: 14px;
+    }
+
+        .bh-back-link:hover {
+            text-decoration: underline;
+        }
+
+    .bh-form-row {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 15px;
+    }
+
+    .bh-form-group {
+        margin-bottom: 15px;
+    }
+
+    .bh-col-1 {
+        flex: 1;
+    }
+
+    .bh-col-2 {
+        flex: 2;
+    }
+
+    .bh-label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 5px;
+        font-size: 14px;
+        color: #333;
+    }
+
+    .bh-input,
+    .bh-select {
+        width: 100%;
+        height: 41px;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        outline: none;
+        font-size: 14px;
+        box-sizing: border-box;
+        background-color: #fff;
+        max-width: 100%;
+    }
+
+        .bh-input:focus,
+        .bh-select:focus {
+            border-color: #c92127;
+        }
+
+    .bh-checkbox-box {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px 30px;
+        margin-bottom: 25px;
+        background-color: #f8f9fa;
+        padding: 15px;
+        border-radius: 6px;
+        border: 1px solid #eaeaea;
+    }
+
+    .bh-checkbox-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .bh-checkbox {
+        width: 18px;
+        height: 18px;
+        accent-color: #c92127;
+        cursor: pointer;
+        margin: 0;
+    }
+
+    .bh-checkbox-label {
+        font-weight: 600;
+        font-size: 14px;
+        color: #333;
+        cursor: pointer;
+        margin: 0;
+    }
+
+    .bh-form-actions {
+        text-align: right;
+        border-top: 1px solid #eee;
+        padding-top: 20px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+    .bh-btn-reset {
+        background-color: #6c757d;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+        .bh-btn-reset:hover {
+            background-color: #5a6268;
+        }
+
+    .bh-btn-submit {
+        background-color: #c92127;
+        color: #fff;
+        border: none;
+        padding: 10px 25px;
+        font-weight: bold;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+        .bh-btn-submit:hover {
+            background-color: #a81a1f;
+        }
+</style>
+
+<div class="bh-create-container">
+
+    <!-- Tiêu đề trang quản trị -->
+    <div class="bh-create-header">
+        <h2 class="bh-create-title">THÊM SÁCH MỚI</h2>
+        <a href="@Url.Action("Index", "Books")" class="bh-back-link">&larr; Quay lại danh sách</a>
+    </div>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <!-- Hàng 1: ISBN & Tên sách -->
+        <div class="bh-form-row">
+            <div class="bh-col-1">
+                <label class="bh-label">ISBN:</label>
+                @Html.EditorFor(model => model.ISBN, new { htmlAttributes = new { @class = "bh-input", @placeholder = "Mã ISBN..." } })
+                @Html.ValidationMessageFor(model => model.ISBN, "", new { @class = "text-danger" })
+            </div>
+            <div class="bh-col-2">
+                <label class="bh-label">Tên sách (*):</label>
+                @Html.EditorFor(model => model.TenSach, new { htmlAttributes = new { @class = "bh-input", @required = "required", @placeholder = "Nhập tên sách..." } })
+                @Html.ValidationMessageFor(model => model.TenSach, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- Hàng 2: Nhà xuất bản & Thể loại (chọn nhiều qua BookCategories) -->
+        <div class="bh-form-row">
+            <div class="bh-col-1">
+                <label class="bh-label">Nhà xuất bản:</label>
+                @Html.DropDownList("MaNhaXuatBan", null, htmlAttributes: new { @class = "bh-select" })
+                @Html.ValidationMessage("MaNhaXuatBan", "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="bh-form-group">
+            <label class="bh-label">Thể loại:</label>
+            <div class="bh-checkbox-box">
+                @if (ViewBag.Categories != null)
+                {
+                    foreach (var cat in ViewBag.Categories as IEnumerable<back_end_.Models.Categories>)
+                    {
+                        <div class="bh-checkbox-item">
+                            <input type="checkbox"
+                                   name="selectedCategories"
+                                   value="@cat.MaDanhMuc"
+                                   id="cat_@cat.MaDanhMuc"
+                                   class="bh-checkbox" />
+                            <label for="cat_@cat.MaDanhMuc" class="bh-checkbox-label">@cat.TenDanhMuc</label>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+
+        <!-- Mô tả sách -->
+        <div class="bh-form-group">
+            <label class="bh-label">Mô tả:</label>
+            @Html.EditorFor(model => model.MoTa, new { htmlAttributes = new { @class = "bh-input", @placeholder = "Nhập tóm tắt nội dung sách..." } })
+            @Html.ValidationMessageFor(model => model.MoTa, "", new { @class = "text-danger" })
+        </div>
+
+        <!-- Hàng 3: Giá bán, Số lượng tồn, Số lượng in -->
+        <div class="bh-form-row">
+            <div class="bh-col-1">
+                <label class="bh-label">Giá bán (VNĐ):</label>
+                @Html.EditorFor(model => model.GiaBan, new { htmlAttributes = new { @class = "bh-input", @placeholder = "VD: 88000", data_msg_number = "Giá bán phải là một số hợp lệ (VD: 88000)." } })
+                @Html.ValidationMessageFor(model => model.GiaBan, "", new { @class = "text-danger" })
+            </div>
+            <div class="bh-col-1">
+                <label class="bh-label">Số lượng tồn:</label>
+                @Html.EditorFor(model => model.SoLuongTon, new { htmlAttributes = new { @class = "bh-input", @placeholder = "VD: 50", data_msg_number = "Số lượng tồn phải là số." } })
+                @Html.ValidationMessageFor(model => model.SoLuongTon, "", new { @class = "text-danger" })
+            </div>
+            <div class="bh-col-1">
+                <label class="bh-label">Số lượng in:</label>
+                @Html.EditorFor(model => model.SoLuongIn, new { htmlAttributes = new { @class = "bh-input", @placeholder = "VD: 1000", data_msg_number = "Số lượng in phải là số." } })
+                @Html.ValidationMessageFor(model => model.SoLuongIn, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- Hàng 4: Năm xuất bản, Số trang, Ảnh bìa -->
+        <div class="bh-form-row">
+            <div class="bh-col-1">
+                <label class="bh-label">Năm xuất bản:</label>
+                @Html.EditorFor(model => model.NamXuatBan, new { htmlAttributes = new { @class = "bh-input", @placeholder = "VD: 2026", data_msg_number = "Năm xuất bản phải là số." } })
+                @Html.ValidationMessageFor(model => model.NamXuatBan, "", new { @class = "text-danger" })
+            </div>
+            <div class="bh-col-1">
+                <label class="bh-label">Số trang:</label>
+                @Html.EditorFor(model => model.SoTrang, new { htmlAttributes = new { @class = "bh-input", @placeholder = "VD: 350", data_msg_number = "Số trang phải là số." } })
+                @Html.ValidationMessageFor(model => model.SoTrang, "", new { @class = "text-danger" })
+            </div>
+            <div class="bh-col-1">
+                <label class="bh-label">Ảnh bìa (Đường dẫn):</label>
+                @Html.EditorFor(model => model.AnhBia, new { htmlAttributes = new { @class = "bh-input", @placeholder = "VD: ~/Images/sach.png" } })
+                @Html.ValidationMessageFor(model => model.AnhBia, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- Hàng 5: Ngày tạo -->
+        <div class="bh-form-group">
+            <label class="bh-label">Ngày tạo:</label>
+            @Html.EditorFor(model => model.NgayTao, new { htmlAttributes = new { @class = "bh-input", @type = "date" } })
+            @Html.ValidationMessageFor(model => model.NgayTao, "", new { @class = "text-danger" })
+        </div>
+
+        <!-- Hàng 6: Checkbox -->
+        <div class="bh-checkbox-box">
+            <div class="bh-checkbox-item">
+                @Html.EditorFor(model => model.SachNoiBat, new { htmlAttributes = new { @class = "bh-checkbox" } })
+                <label class="bh-checkbox-label">Sách nổi bật</label>
+                @Html.ValidationMessageFor(model => model.SachNoiBat, "", new { @class = "text-danger" })
+            </div>
+            <div class="bh-checkbox-item">
+                @Html.EditorFor(model => model.TrangThai, new { htmlAttributes = new { @class = "bh-checkbox" } })
+                <label class="bh-checkbox-label">Trạng thái hiển thị</label>
+                @Html.ValidationMessageFor(model => model.TrangThai, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- Nút hành động -->
+        <div class="bh-form-actions">
+            <button type="reset" class="bh-btn-reset">Nhập lại</button>
+            <button type="submit" class="bh-btn-submit">LƯU</button>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

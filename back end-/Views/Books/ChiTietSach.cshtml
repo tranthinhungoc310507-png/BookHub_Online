@@ -1,0 +1,274 @@
+﻿@model back_end_.Models.Books
+@using System.Linq
+
+@{
+    ViewBag.Title = Model.TenSach + " - BookHub";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .bh-detail-container {
+        max-width: 1100px;
+        margin: 25px auto;
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        padding: 30px;
+        font-family: sans-serif;
+    }
+
+    .bh-breadcrumb {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #eee;
+    }
+
+        .bh-breadcrumb a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+            .bh-breadcrumb a:hover {
+                text-decoration: underline;
+            }
+
+    .bh-detail-main {
+        display: flex;
+        gap: 40px;
+        flex-wrap: wrap;
+    }
+
+    .bh-detail-left {
+        flex: 0 0 360px;
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .bh-book-cover {
+        width: 100%;
+        max-height: 460px;
+        object-fit: contain;
+        border: 1px solid #f0f0f0;
+        border-radius: 6px;
+        padding: 12px;
+        background-color: #fafafa;
+    }
+
+    .bh-detail-right {
+        flex: 1;
+        min-width: 300px;
+    }
+
+    .bh-book-title {
+        font-size: 24px;
+        font-weight: bold;
+        color: #222;
+        margin-top: 0;
+        margin-bottom: 15px;
+        line-height: 1.4;
+    }
+
+    .bh-meta-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px 20px;
+        font-size: 14px;
+        color: #555;
+        margin-bottom: 20px;
+    }
+
+        .bh-meta-grid strong {
+            color: #222;
+        }
+
+    .bh-price-box {
+        background-color: #fafafa;
+        padding: 16px 20px;
+        border-radius: 6px;
+        margin-bottom: 25px;
+        border-left: 4px solid #c92127;
+    }
+
+    .bh-price {
+        font-size: 30px;
+        font-weight: bold;
+        color: #c92127;
+    }
+
+    .bh-stock {
+        font-size: 13px;
+        color: #28a745;
+        margin-top: 6px;
+        font-weight: 600;
+    }
+
+        .bh-stock.out {
+            color: #dc3545;
+        }
+
+    .bh-action-group {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+    }
+
+    .bh-qty-input {
+        width: 75px;
+        height: 44px;
+        text-align: center;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    .bh-btn-cart {
+        height: 44px;
+        padding: 0 26px;
+        background-color: #fff;
+        color: #c92127;
+        border: 2px solid #c92127;
+        border-radius: 6px;
+        font-weight: bold;
+        font-size: 15px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        transition: all 0.2s;
+    }
+
+        .bh-btn-cart:hover {
+            background-color: #fdf2f2;
+            color: #c92127;
+        }
+
+    .bh-btn-buy {
+        height: 44px;
+        padding: 0 32px;
+        background-color: #c92127;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-weight: bold;
+        font-size: 15px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        transition: background-color 0.2s;
+    }
+
+        .bh-btn-buy:hover {
+            background-color: #a81a1f;
+            color: #fff;
+        }
+
+    .bh-desc-section {
+        margin-top: 35px;
+        padding-top: 25px;
+        border-top: 2px solid #f0f0f0;
+    }
+
+    .bh-desc-title {
+        font-size: 18px;
+        font-weight: bold;
+        color: #c92127;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+    }
+
+    .bh-desc-content {
+        font-size: 15px;
+        line-height: 1.7;
+        color: #333;
+        white-space: pre-line;
+    }
+</style>
+
+<div class="bh-detail-container">
+    <div class="bh-breadcrumb">
+        <a href="@Url.Action("Index", "Home")">Trang chủ</a> &raquo;
+        <a href="@Url.Action("Index", "Books")">Sách</a> &raquo;
+        <span>@Model.TenSach</span>
+    </div>
+
+    <div class="bh-detail-main">
+        <div class="bh-detail-left">
+            <img src="@(Model.AnhBia.StartsWith("/") ? Url.Content("~" + Model.AnhBia) : Url.Content("~/Content/images/books/" + Model.AnhBia))"
+                 alt="@Model.TenSach"
+                 class="bh-book-cover" />
+        </div>
+
+        <div class="bh-detail-right">
+            <h1 class="bh-book-title">@Model.TenSach</h1>
+
+            <div class="bh-meta-grid">
+                <div>
+                    Nhà xuất bản:
+                    <strong>@(Model.Publishers != null ? Model.Publishers.TenNhaXuatBan : "Đang cập nhật")</strong>
+                </div>
+                <div>
+                    Tác giả:
+                    <strong>@((Model.Authors != null && Model.Authors.Any()) ? string.Join(", ", Model.Authors.Select(a => a.TenTacGia)) : "Đang cập nhật")</strong>
+                </div>
+                <div>
+                    Danh mục:
+                    <strong>@((Model.Categories != null && Model.Categories.Any()) ? string.Join(", ", Model.Categories.Select(c => c.TenDanhMuc)) : "Đang cập nhật")</strong>
+                </div>
+                <div>
+                    Năm xuất bản:
+                    <strong>@(Model.NamXuatBan.HasValue ? Model.NamXuatBan.ToString() : "Đang cập nhật")</strong>
+                </div>
+                <div>
+                    Số trang:
+                    <strong>@(Model.SoTrang.HasValue ? Model.SoTrang + " trang" : "Đang cập nhật")</strong>
+                </div>
+                <div>
+                    ISBN:
+                    <strong>@(string.IsNullOrEmpty(Model.ISBN) ? "Đang cập nhật" : Model.ISBN)</strong>
+                </div>
+            </div>
+
+            <div class="bh-price-box">
+                <div class="bh-price">@String.Format("{0:N0} đ", Model.GiaBan)</div>
+                @if (Model.SoLuongTon > 0)
+                {
+                    <div class="bh-stock">Còn hàng (@Model.SoLuongTon cuốn có sẵn)</div>
+                }
+                else
+                {
+                    <div class="bh-stock out">Tạm hết hàng</div>
+                }
+            </div>
+
+            @using (Html.BeginForm("ThemGioHang", "Cart", FormMethod.Post))
+            {
+                <input type="hidden" name="maSach" value="@Model.MaSach" />
+                <div class="bh-action-group">
+                    <label for="soLuong" style="font-weight: 600; margin: 0;">Số lượng:</label>
+                    <input type="number" id="soLuong" name="soLuong" value="1" min="1" max="@Model.SoLuongTon" class="bh-qty-input" />
+
+                    <button type="submit" class="bh-btn-cart">
+                        Thêm vào giỏ hàng
+                    </button>
+
+                    <a href="@Url.Action("DatHang", "Order", new { maSach = Model.MaSach })" class="bh-btn-buy">
+                        Mua ngay
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="bh-desc-section">
+        <div class="bh-desc-title">Giới thiệu nội dung</div>
+        <div class="bh-desc-content">
+            @(string.IsNullOrEmpty(Model.MoTa) ? "Nội dung giới thiệu cho cuốn sách này đang được cập nhật." : Model.MoTa)
+        </div>
+    </div>
+</div>

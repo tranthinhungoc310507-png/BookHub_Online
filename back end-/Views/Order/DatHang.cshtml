@@ -1,0 +1,191 @@
+﻿@{
+    ViewBag.Title = "Thanh toán đơn hàng - BookHub";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .bh-order-container {
+        max-width: 720px;
+        margin: 35px auto;
+        padding: 32px 36px;
+        border: 1px solid #e5e5e5;
+        border-radius: 10px;
+        background-color: #fff;
+        font-family: sans-serif;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .bh-order-header {
+        border-bottom: 2px solid #c92127;
+        padding-bottom: 12px;
+        margin-bottom: 24px;
+    }
+
+    .bh-order-title {
+        color: #c92127;
+        margin: 0;
+        font-size: 20px;
+        font-weight: bold;
+        letter-spacing: 0.3px;
+    }
+
+    .bh-order-subtitle {
+        font-size: 15px;
+        font-weight: 700;
+        color: #222;
+        margin: 0 0 18px 0;
+    }
+
+    .bh-order-alert {
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 12px 15px;
+        border-radius: 6px;
+        margin-bottom: 20px;
+        font-size: 14px;
+    }
+
+    .bh-order-group {
+        margin-bottom: 18px;
+    }
+
+    .bh-order-label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 7px;
+    }
+
+    .bh-order-input,
+    .bh-order-textarea {
+        width: 100%;
+        padding: 11px 14px;
+        border: 1px solid #d4d4d4;
+        border-radius: 6px;
+        font-size: 14px;
+        font-family: sans-serif;
+        color: #333;
+        background-color: #fff;
+        box-sizing: border-box;
+        outline: none;
+        max-width: 100%;
+    }
+
+        .bh-order-input:focus,
+        .bh-order-textarea:focus {
+            border-color: #c92127;
+        }
+
+    .bh-order-textarea {
+        min-height: 82px;
+        resize: vertical;
+    }
+
+    .bh-order-actions {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 12px;
+        margin-top: 26px;
+        padding-top: 20px;
+        border-top: 1px solid #eee;
+        flex-wrap: wrap;
+    }
+
+    .bh-btn-back {
+        text-decoration: none;
+        background-color: #6c757d;
+        color: #fff;
+        padding: 11px 20px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        display: inline-block;
+        white-space: nowrap;
+    }
+
+        .bh-btn-back:hover {
+            background-color: #5a6268;
+            color: #fff;
+            text-decoration: none;
+        }
+
+    .bh-btn-confirm {
+        background-color: #c92127;
+        color: #fff;
+        border: none;
+        padding: 12px 26px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.2s;
+    }
+
+        .bh-btn-confirm:hover {
+            background-color: #a81a1f;
+        }
+</style>
+
+<div class="bh-order-container">
+    <div class="bh-order-header">
+        <h2 class="bh-order-title">THÔNG TIN ĐẶT HÀNG</h2>
+    </div>
+
+    <div class="bh-order-subtitle">Địa chỉ giao hàng</div>
+
+    @using (Html.BeginForm("DatHang", "Order", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        if (!string.IsNullOrEmpty(ViewBag.ThongBao as string))
+        {
+            <div class="bh-order-alert">
+                @ViewBag.ThongBao
+            </div>
+        }
+
+        <div class="bh-order-group">
+            <label class="bh-order-label" for="HoTenNhan">Họ và tên người nhận:</label>
+            <input type="text"
+                   id="HoTenNhan"
+                   name="HoTenNhan"
+                   class="bh-order-input"
+                   placeholder="Nhập họ và tên..." />
+        </div>
+
+        <div class="bh-order-group">
+            <label class="bh-order-label" for="DienThoaiNhan">Số điện thoại:</label>
+            <input type="text"
+                   id="DienThoaiNhan"
+                   name="DienThoaiNhan"
+                   class="bh-order-input"
+                   placeholder="Nhập số điện thoại..."
+                   required />
+        </div>
+
+        <div class="bh-order-group">
+            <label class="bh-order-label" for="DiaChiNhan">Địa chỉ nhận hàng:</label>
+            <textarea id="DiaChiNhan"
+                      name="DiaChiNhan"
+                      class="bh-order-textarea"
+                      placeholder="Số nhà, tên đường, phường/xã, quận/huyện..."
+                      required></textarea>
+        </div>
+
+        <div class="bh-order-group">
+            <label class="bh-order-label" for="GhiChu">Ghi chú giao hàng (tùy chọn):</label>
+            <textarea id="GhiChu"
+                      name="GhiChu"
+                      class="bh-order-textarea"
+                      placeholder="Ví dụ: Giao giờ hành chính..."></textarea>
+        </div>
+
+        <div class="bh-order-actions">
+            <a href="@Url.Action("Index", "Books")" class="bh-btn-back">Tiếp tục mua sắm</a>
+            <button type="submit" class="bh-btn-confirm">HOÀN TẤT ĐẶT HÀNG</button>
+        </div>
+    }
+</div>

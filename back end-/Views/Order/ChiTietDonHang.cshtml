@@ -1,0 +1,212 @@
+﻿@model IEnumerable<back_end_.Models.OrderDetails>
+
+@{
+    ViewBag.Title = "Chi tiết đơn hàng - BookHub";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    decimal tongTien = (Model != null && Model.Any()) ? Model.Sum(x => x.SoLuong * x.DonGia) : 0;
+}
+
+<style>
+    .bh-order-detail-container {
+        max-width: 1050px;
+        margin: 30px auto;
+        padding: 25px 28px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        background-color: #fff;
+        font-family: sans-serif;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .bh-order-detail-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid #c92127;
+        padding-bottom: 14px;
+        margin-bottom: 22px;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .bh-order-detail-title {
+        color: #c92127;
+        margin: 0;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .bh-order-detail-back {
+        text-decoration: none;
+        color: #007bff;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+        .bh-order-detail-back:hover {
+            text-decoration: underline;
+        }
+
+    .bh-order-detail-table-wrap {
+        overflow-x: auto;
+    }
+
+    .bh-order-detail-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        min-width: 650px;
+    }
+
+        .bh-order-detail-table thead tr {
+            background-color: #c92127;
+            color: #fff;
+        }
+
+        .bh-order-detail-table th {
+            padding: 12px 15px;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+            .bh-order-detail-table th:first-child {
+                border-top-left-radius: 6px;
+            }
+
+            .bh-order-detail-table th:last-child {
+                border-top-right-radius: 6px;
+            }
+
+        .bh-order-detail-table tbody tr {
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+            .bh-order-detail-table tbody tr:hover {
+                background-color: #fafafa;
+            }
+
+        .bh-order-detail-table td {
+            padding: 13px 15px;
+            font-size: 14px;
+            color: #555;
+            vertical-align: middle;
+        }
+
+    .bh-col-center {
+        text-align: center !important;
+    }
+
+    .bh-col-right {
+        text-align: right !important;
+    }
+
+    .bh-book-code {
+        font-weight: 600;
+        color: #333 !important;
+    }
+
+    .bh-subtotal-text {
+        color: #c92127 !important;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .bh-order-detail-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 22px;
+        padding-top: 18px;
+        border-top: 1px solid #eee;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .bh-btn-history {
+        text-decoration: none;
+        background-color: #6c757d;
+        color: #fff;
+        padding: 10px 20px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        display: inline-block;
+        transition: background-color 0.2s;
+    }
+
+        .bh-btn-history:hover {
+            background-color: #5a6268;
+            color: #fff;
+            text-decoration: none;
+        }
+
+    .bh-total-summary {
+        font-size: 16px;
+        color: #333;
+        font-weight: 600;
+    }
+
+    .bh-total-amount {
+        color: #c92127;
+        font-size: 20px;
+        font-weight: bold;
+        margin-left: 8px;
+    }
+
+    .bh-order-detail-empty {
+        padding: 25px !important;
+        text-align: center !important;
+        color: #777 !important;
+        font-style: italic;
+    }
+</style>
+
+<div class="bh-order-detail-container">
+    <div class="bh-order-detail-header">
+        <h2 class="bh-order-detail-title">CHI TIẾT ĐƠN HÀNG #@ViewBag.MaDonHang</h2>
+        <a href="@Url.Action("LichSuDonHang", "Order")" class="bh-order-detail-back">&larr; Quay lại lịch sử đặt hàng</a>
+    </div>
+
+    <div class="bh-order-detail-table-wrap">
+        <table class="bh-order-detail-table">
+            <thead>
+                <tr>
+                    <th>Mã sách</th>
+                    <th class="bh-col-center">Số lượng</th>
+                    <th class="bh-col-right">Đơn giá</th>
+                    <th class="bh-col-right">Thành tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="bh-book-code">@item.MaSach</td>
+                            <td class="bh-col-center">@item.SoLuong</td>
+                            <td class="bh-col-right">@item.DonGia.ToString("N0") VNĐ</td>
+                            <td class="bh-col-right bh-subtotal-text">@((item.SoLuong * item.DonGia).ToString("N0")) VNĐ</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="4" class="bh-order-detail-empty">
+                            Không có dữ liệu chi tiết cho đơn hàng này.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="bh-order-detail-footer">
+        <a href="@Url.Action("LichSuDonHang", "Order")" class="bh-btn-history">Quay lại danh sách đơn hàng</a>
+        <div class="bh-total-summary">
+            Tổng thanh toán:
+            <span class="bh-total-amount">@tongTien.ToString("N0") VNĐ</span>
+        </div>
+    </div>
+</div>

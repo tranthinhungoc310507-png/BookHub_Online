@@ -1,0 +1,178 @@
+﻿@model IEnumerable<back_end_.Models.Orders>
+
+@{
+    ViewBag.Title = "Lịch sử đặt hàng - BookHub";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .bh-history-container {
+        max-width: 1250px;
+        margin: 30px auto;
+        padding: 25px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        background-color: #fff;
+        font-family: sans-serif;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .bh-history-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid #c92127;
+        padding-bottom: 14px;
+        margin-bottom: 22px;
+    }
+
+    .bh-history-title {
+        color: #c92127;
+        margin: 0;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .bh-history-table-wrap {
+        overflow-x: auto;
+    }
+
+    .bh-history-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        min-width: 950px;
+    }
+
+        .bh-history-table thead tr {
+            background-color: #c92127;
+            color: #fff;
+        }
+
+        .bh-history-table th {
+            padding: 12px 10px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+            .bh-history-table th:first-child {
+                border-top-left-radius: 6px;
+            }
+
+            .bh-history-table th:last-child {
+                border-top-right-radius: 6px;
+                text-align: center;
+            }
+
+        .bh-history-table tbody tr {
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+            .bh-history-table tbody tr:hover {
+                background-color: #fafafa;
+            }
+
+        .bh-history-table td {
+            padding: 12px 10px;
+            font-size: 13px;
+            color: #555;
+            vertical-align: middle;
+        }
+
+    .bh-history-center {
+        text-align: center !important;
+    }
+
+    .bh-order-id {
+        font-weight: 600;
+        color: #333 !important;
+    }
+
+    .bh-order-total {
+        color: #c92127 !important;
+        font-weight: bold;
+        white-space: nowrap;
+    }
+
+    .bh-btn-view-detail {
+        text-decoration: none;
+        background-color: #007bff;
+        color: #fff;
+        padding: 6px 12px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-block;
+        white-space: nowrap;
+    }
+
+        .bh-btn-view-detail:hover {
+            background-color: #0062cc;
+            color: #fff;
+            text-decoration: none;
+        }
+
+    .bh-history-empty {
+        padding: 25px !important;
+        text-align: center !important;
+        color: #777 !important;
+        font-style: italic;
+    }
+</style>
+
+<div class="bh-history-container">
+    <div class="bh-history-header">
+        <h2 class="bh-history-title">LỊCH SỬ ĐẶT HÀNG</h2>
+    </div>
+
+    <div class="bh-history-table-wrap">
+        <table class="bh-history-table">
+            <thead>
+                <tr>
+                    <th>Mã đơn</th>
+                    <th>Ngày đặt</th>
+                    <th>Người nhận</th>
+                    <th>Địa chỉ giao</th>
+                    <th>Điện thoại</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái</th>
+                    <th class="bh-history-center">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="bh-order-id">@item.MaDonHang</td>
+                            <td>@item.NgayDat.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>@item.TenNguoiNhan</td>
+                            <td>@item.DiaChiGiaoHang</td>
+                            <td>@item.DienThoaiNguoiNhan</td>
+                            <td class="bh-order-total">@item.TongTien.ToString("N0") VNĐ</td>
+                            <td>@item.TrangThaiDonHang</td>
+                            <td class="bh-history-center">
+                                @Html.ActionLink(
+                                         "Xem chi tiết",
+                                         "ChiTietDonHang",
+                                         "Order",
+                                         new { id = item.MaDonHang },
+                                         new { @class = "bh-btn-view-detail" }
+                                     )
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="8" class="bh-history-empty">
+                            Bạn chưa có đơn hàng nào.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,463 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.5.2\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.props')" />
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{EEC70718-06D3-4271-A392-9C93F12F920A}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>back_end_</RootNamespace>
+    <AssemblyName>back end-</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44340</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.2\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.2\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.2.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.9\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.9\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\BooksController.cs" />
+    <Compile Include="Controllers\CartController.cs" />
+    <Compile Include="Controllers\CategoriesController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\OrderController.cs" />
+    <Compile Include="Controllers\PublishersController.cs" />
+    <Compile Include="Controllers\UserController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Authors.cs">
+      <DependentUpon>BookHubEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BookHubEntities.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BookHubEntities.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BookHubEntities.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BookHubEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BookHubEntities.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BookHubEntities.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Books.cs">
+      <DependentUpon>BookHubEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CartItem.cs" />
+    <Compile Include="Models\CartItems.cs">
+      <DependentUpon>BookHubEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Categories.cs">
+      <DependentUpon>BookHubEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Customers.cs">
+      <DependentUpon>BookHubEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\HomeViewModel.cs" />
+    <Compile Include="Models\KhachHang.cs" />
+    <Compile Include="Models\OrderDetails.cs">
+      <DependentUpon>BookHubEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Orders.cs">
+      <DependentUpon>BookHubEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Payments.cs">
+      <DependentUpon>BookHubEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Publishers.cs">
+      <DependentUpon>BookHubEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Users.cs">
+      <DependentUpon>BookHubEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-grid.css" />
+    <Content Include="Content\bootstrap-grid.min.css" />
+    <Content Include="Content\bootstrap-grid.rtl.css" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css" />
+    <Content Include="Content\bootstrap-reboot.css" />
+    <Content Include="Content\bootstrap-reboot.min.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css" />
+    <Content Include="Content\bootstrap-utilities.css" />
+    <Content Include="Content\bootstrap-utilities.min.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap.rtl.css" />
+    <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\images\books\21-bai-hoc-cho-the-ky-21.jpg" />
+    <Content Include="Content\images\books\7-thoi-quen-cua-nguoi-thanh-dat.jpg" />
+    <Content Include="Content\images\books\alice-o-xu-so-than-tien.jpg" />
+    <Content Include="Content\images\books\an-mang-tren-song-nile.jpg" />
+    <Content Include="Content\images\books\bach-da-hanh.jpg" />
+    <Content Include="Content\images\books\bo-gia.jpg" />
+    <Content Include="Content\images\books\cach-noi-de-tre-chiu-nghe-cach-nghe-de-tre-chiu-noi.jpg" />
+    <Content Include="Content\images\books\cambridge-ielts-18.jpg" />
+    <Content Include="Content\images\books\cay-cam-ngot-cua-toi.jpg" />
+    <Content Include="Content\images\books\cha-giau-cha-ngheo.jpg" />
+    <Content Include="Content\images\books\chi-pheo.jpg" />
+    <Content Include="Content\images\books\chien-tranh-tien-te.jpg" />
+    <Content Include="Content\images\books\cho-toi-xin-mot-ve-di-tuoi-tho.jpg" />
+    <Content Include="Content\images\books\chuyen-con-meo-day-hai-au-bay.jpg" />
+    <Content Include="Content\images\books\co-gai-den-tu-hom-qua.jpg" />
+    <Content Include="Content\images\books\cosmos.jpg" />
+    <Content Include="Content\images\books\dac-nhan-tam.jpg" />
+    <Content Include="Content\images\books\dai-viet-su-ky-toan-thu.jpg" />
+    <Content Include="Content\images\books\dam-bi-ghet.jpg" />
+    <Content Include="Content\images\books\day-con-lam-giau.jpg" />
+    <Content Include="Content\images\books\de-men-phieu-luu-ky.jpg" />
+    <Content Include="Content\images\books\di-tim-le-song.jpg" />
+    <Content Include="Content\images\books\doi-ngan-dung-ngu-dai.jpg" />
+    <Content Include="Content\images\books\doraemon-tap-1.jpg" />
+    <Content Include="Content\images\books\doraemon-tap-2.jpg" />
+    <Content Include="Content\images\books\doraemon-tap-3.jpg" />
+    <Content Include="Content\images\books\dragon-ball-tap-1.jpg" />
+    <Content Include="Content\images\books\elon-musk.jpg" />
+    <Content Include="Content\images\books\english-grammar-in-use.jpg" />
+    <Content Include="Content\images\books\essential-grammar-in-use.jpg" />
+    <Content Include="Content\images\books\hanh-trinh-ve-phuong-dong.jpg" />
+    <Content Include="Content\images\books\harry-potter-va-hon-da-phu-thuy.jpg" />
+    <Content Include="Content\images\books\harry-potter-va-phong-chua-bi-mat.jpg" />
+    <Content Include="Content\images\books\hoang-tu-be.jpg" />
+    <Content Include="Content\images\books\homo-deus-luoc-su-tuong-lai.jpg" />
+    <Content Include="Content\images\books\kafka-ben-bo-bien.jpg" />
+    <Content Include="Content\images\books\kham-pha-dua-tre.jpg" />
+    <Content Include="Content\images\books\kheo-an-noi-se-co-duoc-thien-ha.jpg" />
+    <Content Include="Content\images\books\khoi-nghiep-tinh-gon.jpg" />
+    <Content Include="Content\images\books\kinh-van-hoa-tap-1.jpg" />
+    <Content Include="Content\images\books\ky-luat-tich-cuc.jpg" />
+    <Content Include="Content\images\books\lao-hac.jpg" />
+    <Content Include="Content\images\books\luoc-su-thoi-gian.jpg" />
+    <Content Include="Content\images\books\marketing-can-ban.jpg" />
+    <Content Include="Content\images\books\mat-biec.jpg" />
+    <Content Include="Content\images\books\mat-ma-da-vinci.jpg" />
+    <Content Include="Content\images\books\minna-no-nihongo-so-cap-1-ban-dich-va-giai-thich-ngu-phap.jpg" />
+    <Content Include="Content\images\books\muon-kiep-nhan-sinh.jpg" />
+    <Content Include="Content\images\books\naruto-tap-1.jpg" />
+    <Content Include="Content\images\books\nghe-thuat-tinh-te-cua-viec-dech-quan-tam.jpg" />
+    <Content Include="Content\images\books\nghi-giau-lam-giau.jpg" />
+    <Content Include="Content\images\books\ngoi-khoc-tren-cay.jpg" />
+    <Content Include="Content\images\books\nguoi-giau-co-nhat-thanh-babylon.jpg" />
+    <Content Include="Content\images\books\nha-dau-tu-thong-minh.jpg" />
+    <Content Include="Content\images\books\nha-gia-kim.jpg" />
+    <Content Include="Content\images\books\nha-lanh-dao-khong-chuc-danh.jpg" />
+    <Content Include="Content\images\books\nhat-ky-anne-frank.jpg" />
+    <Content Include="Content\images\books\nhat-ky-trong-tu.jpg" />
+    <Content Include="Content\images\books\nhung-cuoc-phieu-luu-cua-tom-sawyer.jpg" />
+    <Content Include="Content\images\books\nhung-nguoi-khon-kho.jpg" />
+    <Content Include="Content\images\books\one-piece-tap-1.jpg" />
+    <Content Include="Content\images\books\ong-gia-va-bien-ca.jpg" />
+    <Content Include="Content\images\books\phia-sau-nghi-can-x.jpg" />
+    <Content Include="Content\images\books\pippi-tat-dai.jpg" />
+    <Content Include="Content\images\books\quang-ganh-lo-di-va-vui-song.jpg" />
+    <Content Include="Content\images\books\quoc-gia-khoi-nghiep.jpg" />
+    <Content Include="Content\images\books\rung-na-uy.jpg" />
+    <Content Include="Content\images\books\sapiens-luoc-su-loai-nguoi.jpg" />
+    <Content Include="Content\images\books\sherlock-holmes-toan-tap.jpg" />
+    <Content Include="Content\images\books\shin-cau-be-but-chi-tap-1.jpg" />
+    <Content Include="Content\images\books\so-do.jpg" />
+    <Content Include="Content\images\books\spy-x-family-tap-1.jpg" />
+    <Content Include="Content\images\books\steve-jobs.jpg" />
+    <Content Include="Content\images\books\suc-manh-cua-thoi-quen.jpg" />
+    <Content Include="Content\images\books\sung-vi-trung-va-thep.jpg" />
+    <Content Include="Content\images\books\tat-den.jpg" />
+    <Content Include="Content\images\books\tham-tu-lung-danh-conan-tap-1.jpg" />
+    <Content Include="Content\images\books\tham-tu-lung-danh-conan-tap-2.jpg" />
+    <Content Include="Content\images\books\tham-tu-lung-danh-conan-tap-3.jpg" />
+    <Content Include="Content\images\books\thanh-guom-diet-quy-tap-1.jpg" />
+    <Content Include="Content\images\books\thoi-quen-nguyen-tu.jpg" />
+    <Content Include="Content\images\books\toi-la-beto.jpg" />
+    <Content Include="Content\images\books\toi-tai-gioi-ban-cung-the.jpg" />
+    <Content Include="Content\images\books\toi-thay-hoa-vang-tren-co-xanh.jpg" />
+    <Content Include="Content\images\books\totto-chan-ben-cua-so.jpg" />
+    <Content Include="Content\images\books\tram-nam-co-don.jpg" />
+    <Content Include="Content\images\books\truyen-co-andersen.jpg" />
+    <Content Include="Content\images\books\truyen-co-grimm.jpg" />
+    <Content Include="Content\images\books\truyen-kieu.jpg" />
+    <Content Include="Content\images\books\tu-0-den-1.jpg" />
+    <Content Include="Content\images\books\tu-duy-nhanh-va-cham.jpg" />
+    <Content Include="Content\images\books\tu-tot-den-vi-dai.jpg" />
+    <Content Include="Content\images\books\tuoi-tre-dang-gia-bao-nhieu.jpg" />
+    <Content Include="Content\images\books\viet-nam-su-luoc.jpg" />
+    <Content Include="Content\images\books\vo-nhat.jpg" />
+    <Content Include="Content\images\books\vu-tru-trong-vo-hat-de.jpg" />
+    <Content Include="favicon.ico" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Models\BookHubEntities.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>BookHubEntities.edmx</DependentUpon>
+      <LastGenOutput>BookHubEntities.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\BookHubEntities.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>BookHubEntities.edmx</DependentUpon>
+      <LastGenOutput>BookHubEntities.cs</LastGenOutput>
+    </Content>
+    <Content Include="Scripts\bootstrap.bundle.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.esm.js" />
+    <Content Include="Scripts\bootstrap.esm.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <EntityDeploy Include="Models\BookHubEntities.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>BookHubEntities.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\BookHubEntities.edmx.diagram">
+      <DependentUpon>BookHubEntities.edmx</DependentUpon>
+    </Content>
+    <None Include="Scripts\jquery-3.7.0.intellisense.js" />
+    <Content Include="Scripts\jquery-3.7.0.js" />
+    <Content Include="Scripts\jquery-3.7.0.min.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Home\About.cshtml" />
+    <Content Include="Views\Home\Contact.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Books\Create.cshtml" />
+    <Content Include="Views\Books\Delete.cshtml" />
+    <Content Include="Views\Books\Details.cshtml" />
+    <Content Include="Views\Books\Edit.cshtml" />
+    <Content Include="Views\Books\Index.cshtml" />
+    <Content Include="Views\Categories\Create.cshtml" />
+    <Content Include="Views\Categories\Delete.cshtml" />
+    <Content Include="Views\Categories\Details.cshtml" />
+    <Content Include="Views\Categories\Edit.cshtml" />
+    <Content Include="Views\Categories\Index.cshtml" />
+    <Content Include="Views\Publishers\Create.cshtml" />
+    <Content Include="Views\Publishers\Delete.cshtml" />
+    <Content Include="Views\Publishers\Details.cshtml" />
+    <Content Include="Views\Publishers\Edit.cshtml" />
+    <Content Include="Views\Publishers\Index.cshtml" />
+    <Content Include="Views\Cart\Cart.cshtml" />
+    <Content Include="Views\Cart\EmptyCart.cshtml" />
+    <Content Include="Views\User\DangKy.cshtml" />
+    <Content Include="Views\User\DangNhap.cshtml" />
+    <Content Include="Views\Order\DatHang.cshtml" />
+    <Content Include="Views\Order\XacNhanDonHang.cshtml" />
+    <Content Include="Views\Order\LichSuDonHang.cshtml" />
+    <Content Include="Views\Order\ChiTietDonHang.cshtml" />
+    <Content Include="Views\Books\books\Create.cshtml" />
+    <Content Include="Views\Books\books\Delete.cshtml" />
+    <Content Include="Views\Books\books\Details.cshtml" />
+    <Content Include="Views\Books\books\Edit.cshtml" />
+    <Content Include="Views\Books\books\Index.cshtml" />
+    <Content Include="Views\Books\DanhSachSach.cshtml" />
+    <Content Include="Views\Books\ChiTietSach.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap.rtl.min.css.map" />
+    <Content Include="Content\bootstrap.rtl.css.map" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.css.map" />
+    <Content Include="Content\bootstrap-utilities.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.css.map" />
+    <Content Include="Content\bootstrap-reboot.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.css.map" />
+    <Content Include="Content\bootstrap-grid.min.css.map" />
+    <Content Include="Content\bootstrap-grid.css.map" />
+    <None Include="packages.config" />
+    <Content Include="Scripts\bootstrap.min.js.map" />
+    <Content Include="Scripts\bootstrap.js.map" />
+    <Content Include="Scripts\bootstrap.esm.min.js.map" />
+    <Content Include="Scripts\bootstrap.esm.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.min.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.js.map" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.map" />
+    <Content Include="Scripts\jquery-3.7.0.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>55256</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44340/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.2\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.2\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.5.2\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.targets')" />
+</Project>

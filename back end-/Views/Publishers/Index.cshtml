@@ -1,0 +1,67 @@
+﻿@model IEnumerable<back_end_.Models.Publishers>
+
+@{
+    ViewBag.Title = "Quản lý nhà xuất bản - BookHub Admin";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div style="max-width: 1100px; margin: 30px auto; padding: 25px; border: 1px solid #e0e0e0; border-radius: 8px; background-color: #fff; font-family: sans-serif;">
+
+    <!-- Tiêu đề trang quản trị và nút Thêm mới -->
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #c92127; padding-bottom: 15px; margin-bottom: 20px;">
+        <h2 style="color: #c92127; margin: 0; font-size: 20px; font-weight: bold;">QUẢN TRỊ NHÀ XUẤT BẢN</h2>
+        <a href="@Url.Action("Create", "Publishers")" style="text-decoration: none; background-color: #c92127; color: white; padding: 10px 16px; border-radius: 6px; font-weight: bold; font-size: 14px; transition: background 0.2s;">
+            + Thêm nhà xuất bản mới
+        </a>
+    </div>
+
+    <!-- Bảng danh sách nhà xuất bản -->
+    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+        <thead>
+            <tr style="background-color: #c92127; color: white;">
+                <th style="padding: 12px 15px; font-size: 14px; border-top-left-radius: 6px;">
+                    @Html.DisplayNameFor(model => model.TenNhaXuatBan)
+                </th>
+                <th style="padding: 12px 15px; font-size: 14px;">
+                    @Html.DisplayNameFor(model => model.DiaChi)
+                </th>
+                <th style="padding: 12px 15px; font-size: 14px;">
+                    @Html.DisplayNameFor(model => model.DienThoai)
+                </th>
+                <th style="padding: 12px 15px; text-align: center; width: 220px; font-size: 14px; border-top-right-radius: 6px;">Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr style="border-bottom: 1px solid #f0f0f0;">
+                        <td style="padding: 12px 15px; font-weight: 600; font-size: 14px; color: #333;">
+                            @Html.DisplayFor(modelItem => item.TenNhaXuatBan)
+                        </td>
+                        <td style="padding: 12px 15px; font-size: 14px; color: #555;">
+                            @Html.DisplayFor(modelItem => item.DiaChi)
+                        </td>
+                        <td style="padding: 12px 15px; font-size: 14px; color: #555;">
+                            @Html.DisplayFor(modelItem => item.DienThoai)
+                        </td>
+                        <td style="padding: 12px 15px; text-align: center;">
+                            <a href="@Url.Action("Edit", "Publishers", new { id = item.MaNhaXuatBan })" style="text-decoration: none; background-color: #6c757d; color: white; padding: 6px 10px; border-radius: 4px; font-size: 12px; margin-right: 4px; display: inline-block;">Sửa</a>
+                            <a href="@Url.Action("Details", "Publishers", new { id = item.MaNhaXuatBan })" style="text-decoration: none; background-color: #17a2b8; color: white; padding: 6px 10px; border-radius: 4px; font-size: 12px; margin-right: 4px; display: inline-block;">Chi tiết</a>
+                            <a href="@Url.Action("Delete", "Publishers", new { id = item.MaNhaXuatBan })" style="text-decoration: none; background-color: #c92127; color: white; padding: 6px 10px; border-radius: 4px; font-size: 12px; display: inline-block;">Xóa</a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="4" style="padding: 20px; text-align: center; color: #777; font-style: italic;">
+                        Chưa có dữ liệu nhà xuất bản nào trong hệ thống.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,62 @@
+﻿@{
+    ViewBag.Title = "Giỏ hàng trống - BookHub";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .bh-empty-cart-container {
+        max-width: 760px;
+        margin: 45px auto;
+        padding: 45px 30px;
+        border: 1px solid #e0e0e0;
+        border-top: 4px solid #c92127;
+        border-radius: 8px;
+        background-color: #fff;
+        font-family: sans-serif;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .bh-empty-cart-title {
+        color: #c92127;
+        margin: 0 0 14px 0;
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .bh-empty-cart-desc {
+        color: #555;
+        font-size: 15px;
+        line-height: 1.6;
+        margin: 0 auto 28px auto;
+        max-width: 540px;
+    }
+
+    .bh-empty-cart-btn {
+        display: inline-block;
+        text-decoration: none;
+        background-color: #c92127;
+        color: #fff;
+        padding: 12px 24px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: bold;
+        transition: background-color 0.2s;
+    }
+
+    .bh-empty-cart-btn:hover {
+        background-color: #a81a1f;
+        color: #fff;
+        text-decoration: none;
+    }
+</style>
+
+<div class="bh-empty-cart-container">
+    <h2 class="bh-empty-cart-title">Giỏ hàng của bạn đang trống!</h2>
+    <p class="bh-empty-cart-desc">
+        Hãy khám phá kho sách tuyệt vời của BookHub và chọn cho mình cuốn sách yêu thích nhé.
+    </p>
+    <div>
+        <a href="@Url.Action("DanhSachSach", "Books")" class="btn btn-danger">Xem danh sách sách</a>
+    </div>
+</div>
